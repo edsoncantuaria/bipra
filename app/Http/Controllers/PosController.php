@@ -125,6 +125,7 @@ class PosController extends Controller
             'name' => $product->name,
             'variant' => $product->variant,
             'display_name' => $product->displayName(),
+            'photo_url' => $product->photoUrl(),
             'sku' => $product->sku,
             'barcode' => $product->barcode,
             'price_cents' => $product->price_cents,

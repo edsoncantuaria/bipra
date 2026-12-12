@@ -10,10 +10,12 @@
         >
             <span
                 x-show="qtyInCart(product.id) > 0"
-                class="badge-in absolute top-3 right-3 flex h-[26px] min-w-[26px] items-center justify-center rounded-full bg-primary px-2 text-[12.5px] font-extrabold text-primary-foreground"
+                class="badge-in absolute top-3 right-3 flex h-[26px] min-w-[26px] items-center justify-center rounded-[8px] bg-primary px-2 text-[12.5px] font-extrabold text-primary-foreground"
                 x-text="qtyInCart(product.id) + '×'"
                 style="display:none"
             ></span>
+            <img x-show="product.photo_url" :src="product.photo_url" alt="" class="produto-foto" style="display:none">
+            <span x-show="!product.photo_url" class="produto-sem-foto w-full" aria-hidden="true" x-text="product.display_name.slice(0, 1).toUpperCase()"></span>
             <span class="block pr-9">
                 <span class="block truncate font-mono text-[10.5px] text-muted-foreground max-sm:hidden" x-text="product.variant ? product.variant + ' · ' + (product.sku || '') : (product.sku || '')"></span>
                 <span class="mt-0.5 line-clamp-2 block text-[15px] font-bold leading-snug tracking-tight text-foreground max-sm:text-[13.5px]" x-text="product.display_name"></span>

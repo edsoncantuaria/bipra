@@ -21,6 +21,8 @@
         'low' => (bool) $product->isLowStock(),
         'adjust_url' => route('products.adjust', $product),
         'can_manage' => $canManage,
+        'photo_url' => $product->photoUrl(),
+        'photo_url_template' => route('products.photo', $product),
     ])->values();
 @endphp
 <div
@@ -55,12 +57,12 @@
     <div class="flex flex-wrap items-center gap-2.5">
         <label class="flex h-[50px] min-w-[240px] flex-1 items-center gap-2.5 rounded-[12px] border border-border bg-card px-4 shadow-soft focus-within:border-accent-line focus-within:shadow-[0_0_0_3px_rgb(138_90_0_/_0.10)]">
             <svg class="h-[17px] w-[17px] shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
-            <input x-model="query" type="search" placeholder="Buscar produto" aria-label="Buscar produtos" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-[15px] font-semibold focus:outline-none">
+            <input x-model="query" type="text" placeholder="Buscar produto" aria-label="Buscar produtos" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-[15px] font-semibold focus:outline-none">
         </label>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar produtos">
-            <button type="button" @click="setFilter('all')" :aria-pressed="filter === 'all' ? 'true' : 'false'" :class="filter === 'all' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[999px] border px-[18px] text-[13.5px] font-bold">Todos <b class="ml-1 font-mono" x-text="counts.all"></b></button>
-            <button type="button" @click="setFilter('low')" :aria-pressed="filter === 'low' ? 'true' : 'false'" :class="filter === 'low' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[999px] border px-[18px] text-[13.5px] font-bold">Baixos <b class="ml-1 font-mono" :class="filter === 'low' ? 'text-background/80' : 'text-warning'" x-text="counts.low"></b></button>
-            <button type="button" @click="setFilter('out')" :aria-pressed="filter === 'out' ? 'true' : 'false'" :class="filter === 'out' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[999px] border px-[18px] text-[13.5px] font-bold">Sem estoque <b class="ml-1 font-mono" x-text="counts.out"></b></button>
+            <button type="button" @click="setFilter('all')" :aria-pressed="filter === 'all' ? 'true' : 'false'" :class="filter === 'all' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[8px] border px-[18px] text-[13.5px] font-bold">Todos <b class="ml-1 font-mono" x-text="counts.all"></b></button>
+            <button type="button" @click="setFilter('low')" :aria-pressed="filter === 'low' ? 'true' : 'false'" :class="filter === 'low' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[8px] border px-[18px] text-[13.5px] font-bold">Baixos <b class="ml-1 font-mono" :class="filter === 'low' ? 'text-background/80' : 'text-warning'" x-text="counts.low"></b></button>
+            <button type="button" @click="setFilter('out')" :aria-pressed="filter === 'out' ? 'true' : 'false'" :class="filter === 'out' ? 'bg-foreground border-foreground text-background' : 'bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground'" class="min-h-12 rounded-[8px] border px-[18px] text-[13.5px] font-bold">Sem estoque <b class="ml-1 font-mono" x-text="counts.out"></b></button>
         </div>
     </div>
 
@@ -70,9 +72,13 @@
         <div x-show="visibleRows.length > 0" style="display:none">
             <template x-for="product in visibleRows" :key="product.id">
                 <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3.5 gap-y-1.5 border-b border-border px-4 py-2.5 last:border-b-0 max-sm:gap-x-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-                    <button type="button" class="stock-name min-h-12 p-2.5 text-left text-[15px] font-bold tracking-tight hover:text-primary-text" @click="openDetail(product.id)">
+                    <button type="button" class="stock-name flex min-h-12 items-center gap-3 p-2.5 text-left text-[15px] font-bold tracking-tight hover:text-primary-text" @click="openDetail(product.id)">
+                        <img x-show="product.photo_url" :src="product.photo_url" alt="" class="estoque-foto" style="display:none">
+                        <span x-show="!product.photo_url" class="estoque-sem-foto" aria-hidden="true" x-text="product.name.slice(0, 1).toUpperCase()"></span>
+                        <span>
                         <span x-text="product.name"></span>
                         <span class="mt-0.5 block font-mono text-[11px] font-normal text-muted-foreground" x-text="(product.sku || '—') + ' · ' + (product.barcode || '—')"></span>
+                        </span>
                     </button>
                     <span class="hidden min-w-[84px] text-right font-bold tabular-nums text-muted-foreground sm:block" x-text="window.formatBrl(product.price_cents)"></span>
                     <span class="min-w-[52px] text-right text-[15px] font-extrabold tabular-nums" :class="isLow(product) ? 'text-warning' : ''" x-text="product.stock_qty"></span>
@@ -117,7 +123,7 @@
         <aside class="flex h-full w-full max-w-[480px] flex-col overflow-y-auto border-l border-border bg-card shadow-float" role="dialog" aria-modal="true">
             <div class="flex items-center gap-3 border-b border-border px-[22px] py-4">
                 <h2 class="mr-auto text-lg font-extrabold tracking-tight" x-text="drawer === 'adjust' ? 'Ajustar estoque' : (drawer === 'new' ? 'Novo produto' : (drawer === 'import' ? 'Importar por CSV' : (detailProduct?.name || 'Produto')))"></h2>
-                <button type="button" @click="drawer = null" aria-label="Fechar detalhe" class="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
+                <button type="button" @click="drawer = null" aria-label="Fechar detalhe" class="flex h-12 w-12 items-center justify-center rounded-[8px] bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
             </div>
 
             <div class="px-[22px] pt-5 pb-6">
@@ -125,12 +131,24 @@
                 <div x-show="drawer === 'detail' && detailProduct" style="display:none">
                     <template x-if="detailProduct">
                         <div>
+                            <img x-show="detailProduct.photo_url" :src="detailProduct.photo_url" alt="Foto do produto" class="produto-foto mb-3" style="display:none">
+                            <form method="POST" enctype="multipart/form-data" :action="detailProduct.photo_url_template" class="mb-4 space-y-2">
+                                @csrf
+                                <label for="detail_photo" class="block text-sm font-bold">Foto do produto</label>
+                                <input id="detail_photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm">
+                                <p class="text-xs text-muted-foreground">JPG, PNG ou WebP, até 2 MB.</p>
+                                <p class="flex flex-wrap gap-2">
+                                    <button type="submit" class="inline-flex h-11 items-center rounded-[8px] bg-primary px-4 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Salvar foto</button>
+                                    <button x-show="detailProduct.photo_url" type="submit" name="photo_remove" value="1" class="inline-flex h-11 items-center rounded-[8px] bg-muted px-4 text-sm font-bold hover:bg-secondary" style="display:none">Remover foto</button>
+                                </p>
+                                @error('photo')<p class="text-sm font-bold text-destructive-text">{{ $message }}</p>@enderror
+                            </form>
                             <p class="text-[34px] font-extrabold leading-[1.1] tracking-tight tabular-nums"><small class="mr-1.5 text-lg font-bold text-muted-foreground">R$</small><span x-text="(detailProduct.price_cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"></span></p>
                             <p class="mt-0.5 text-sm text-muted-foreground" x-text="(detailProduct.variant || detailProduct.category || '—') + (detailProduct.category ? ' · ' + detailProduct.category : '')"></p>
                             <p class="mt-3.5">
-                                <span x-show="isOut(detailProduct)" class="rounded-[999px] bg-destructive/10 px-2.5 py-1 text-xs font-bold text-destructive" style="display:none">Sem estoque</span>
-                                <span x-show="isLow(detailProduct)" class="rounded-[999px] bg-warning/15 px-2.5 py-1 text-xs font-bold text-warning-text" style="display:none">Estoque baixo</span>
-                                <span x-show="!isOut(detailProduct) && !isLow(detailProduct)" class="rounded-[999px] bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground" style="display:none">Ok</span>
+                                <span x-show="isOut(detailProduct)" class="rounded-[8px] bg-destructive/10 px-2.5 py-1 text-xs font-bold text-destructive" style="display:none">Sem estoque</span>
+                                <span x-show="isLow(detailProduct)" class="rounded-[8px] bg-warning/15 px-2.5 py-1 text-xs font-bold text-warning-text" style="display:none">Estoque baixo</span>
+                                <span x-show="!isOut(detailProduct) && !isLow(detailProduct)" class="rounded-[8px] bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground" style="display:none">Ok</span>
                             </p>
                             <div class="mt-3.5 border-t border-border">
                                 <div class="flex items-center justify-between gap-2.5 border-b border-border py-3 text-sm last:border-b-0"><span>Estoque atual</span><strong class="tabular-nums" :class="isLow(detailProduct) ? 'text-warning' : ''" x-text="detailProduct.stock_qty + ' ' + detailProduct.unit"></strong></div>
@@ -175,7 +193,7 @@
                 </form>
 
                 {{-- Novo produto --}}
-                <form x-show="drawer === 'new'" style="display:none" method="POST" action="{{ route('products.store') }}" class="space-y-4 pt-1">
+                <form x-show="drawer === 'new'" style="display:none" method="POST" enctype="multipart/form-data" action="{{ route('products.store') }}" class="space-y-4 pt-1">
                     @csrf
                     <div>
                         <label for="p_name" class="block text-sm font-bold">Nome</label>
@@ -210,6 +228,12 @@
                             <label for="p_min" class="block text-sm font-bold">Estoque mínimo</label>
                             <input id="p_min" name="min_stock_qty" type="number" min="0" value="3" required class="mt-1.5 h-11 w-full rounded-[10px] border border-input bg-background px-3.5 text-sm font-bold">
                         </div>
+                    </div>
+                    <div>
+                        <label for="p_photo" class="block text-sm font-bold">Foto do produto (opcional)</label>
+                        <input id="p_photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1.5 block w-full text-sm">
+                        <p class="mt-1 text-xs text-muted-foreground">JPG, PNG ou WebP, até 2 MB. Aparece no estoque e na grade do PDV.</p>
+                        @error('photo')<p class="mt-1 text-sm font-bold text-destructive-text">{{ $message }}</p>@enderror
                     </div>
                     <button type="submit" class="h-12 w-full rounded-[12px] bg-primary text-base font-extrabold text-primary-foreground hover:bg-primary-hover">Salvar produto</button>
                 </form>

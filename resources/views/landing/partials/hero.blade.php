@@ -3,7 +3,7 @@
 <section id="vende" data-tape-section class="scroll-mt-4 px-5 pt-14 pb-10 lg:px-10 lg:pt-18 lg:pb-12" aria-labelledby="h-vende">
     <div class="grid items-center gap-10 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
-            <p class="inline-block rounded-[999px] bg-accent px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.1em] text-primary-text">{{ __('landing.hero.kicker') }}</p>
+            <p class="inline-block rounded-[8px] bg-accent px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.1em] text-primary-text">{{ __('landing.hero.kicker') }}</p>
             <h1 id="h-vende" class="mt-4 text-[clamp(38px,4.6vw,62px)] leading-[1.06] font-extrabold tracking-[-0.032em]">
                 {{ __('landing.hero.title_1') }} <span class="block">{{ __('landing.hero.title_2') }}</span>
             </h1>
@@ -22,7 +22,7 @@
             <div class="mt-4 flex flex-col gap-2">
                 @foreach(__('landing.demo.chips') as $chip)
                     <button type="button" @click="add({{ $chip['id'] }})" data-testid="demo-chip-{{ $chip['id'] }}" class="flex min-h-[52px] items-center gap-2.5 rounded-[12px] border border-border bg-card px-3.5 py-2 text-left text-[14.5px] font-bold transition hover:border-accent-line hover:bg-accent active:scale-[0.985]">
-                        <span class="flex h-6 min-w-6 place-items-center justify-center rounded-full bg-primary px-1.5 text-xs font-extrabold text-primary-foreground" :class="qty({{ $chip['id'] }}) > 0 ? 'grid badge-in' : 'hidden'" aria-hidden="true" x-text="qty({{ $chip['id'] }}) + '×'"></span>
+                        <span class="flex h-6 min-w-6 place-items-center justify-center rounded-[8px] bg-primary px-1.5 text-xs font-extrabold text-primary-foreground" :class="qty({{ $chip['id'] }}) > 0 ? 'grid badge-in' : 'hidden'" aria-hidden="true" x-text="qty({{ $chip['id'] }}) + '×'"></span>
                         {{ $chip['name'] }}
                         <span class="ml-auto text-[15px] font-extrabold">{{ $chip['price'] }}</span>
                     </button>

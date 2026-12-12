@@ -11,6 +11,7 @@ import { initRevealOnScroll } from './lib/reveal';
 import { registerServiceWorker } from './lib/service-worker';
 import { posTheme } from './lib/theme';
 import { createPosTerminal } from './pos/terminal';
+import { initUiControls } from './components/ui-controls';
 
 window.Alpine = Alpine;
 window.posTheme = posTheme;
@@ -34,6 +35,7 @@ Alpine.start();
 registerServiceWorker();
 registerConfirmSubmitHandler();
 document.addEventListener('DOMContentLoaded', () => {
+    initUiControls();
     initRevealOnScroll();
     measureFixedBars();
 });

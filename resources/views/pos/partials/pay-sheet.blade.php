@@ -18,7 +18,7 @@
 >
     <header class="flex items-center gap-3">
         <h2 id="pay-title" class="mr-auto text-xl font-extrabold tracking-tight">Receber <span class="tabular-nums" x-text="window.formatBrl(totalCents)"></span></h2>
-        <button type="button" @click="closeTender()" aria-label="Fechar pagamento" class="h-12 w-12 rounded-full bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
+        <button type="button" @click="closeTender()" aria-label="Fechar pagamento" class="h-12 w-12 rounded-[8px] bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
     </header>
     <p class="mt-0.5 text-[13.5px] text-muted-foreground">Toque num método para lançar o que falta, misture formas ou deixe um resto a receber.</p>
 
@@ -37,7 +37,7 @@
             :class="isLaunched('cash') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
             class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
         >
-            <span class="h-[9px] w-[9px] rounded-full bg-pay-cash" aria-hidden="true"></span>
+            <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-cash" aria-hidden="true"></span>
             Dinheiro
         </button>
         <button
@@ -47,7 +47,7 @@
             :class="isLaunched('pix') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
             class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
         >
-            <span class="h-[9px] w-[9px] rounded-full bg-pay-pix" aria-hidden="true"></span>
+            <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-pix" aria-hidden="true"></span>
             Pix
         </button>
         <button
@@ -57,7 +57,7 @@
             :class="isLaunched('debit') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
             class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
         >
-            <span class="h-[9px] w-[9px] rounded-full bg-pay-debit" aria-hidden="true"></span>
+            <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-debit" aria-hidden="true"></span>
             Débito
         </button>
         <button
@@ -67,7 +67,7 @@
             :class="isLaunched('credit') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
             class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
         >
-            <span class="h-[9px] w-[9px] rounded-full bg-pay-credit" aria-hidden="true"></span>
+            <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-credit" aria-hidden="true"></span>
             Crédito
         </button>
     </div>
@@ -77,7 +77,7 @@
         <template x-for="(row, idx) in payRows" :key="row.method">
             <div class="rounded-[12px] bg-background px-3.5 py-2">
                 <div class="flex items-center gap-2.5">
-                    <span class="h-[9px] w-[9px] shrink-0 rounded-full" :class="{ 'bg-pay-cash': row.method === 'cash', 'bg-pay-pix': row.method === 'pix', 'bg-pay-debit': row.method === 'debit', 'bg-pay-credit': row.method === 'credit' }" aria-hidden="true"></span>
+                    <span class="h-[9px] w-[9px] shrink-0 rounded-[8px]" :class="{ 'bg-pay-cash': row.method === 'cash', 'bg-pay-pix': row.method === 'pix', 'bg-pay-debit': row.method === 'debit', 'bg-pay-credit': row.method === 'credit' }" aria-hidden="true"></span>
                     <span class="text-sm font-bold" x-text="row.label"></span>
                     <template x-if="row.method === 'cash'">
                         <span class="ml-auto font-mono text-base font-bold tabular-nums" x-text="window.formatPadCents(receivedCents)"></span>
@@ -126,9 +126,9 @@
     <div x-show="cashRow" style="display:none">
         <div class="mt-3.5 flex flex-wrap items-center gap-2">
             <span class="mr-1 text-xs font-extrabold uppercase tracking-[0.1em] text-muted-foreground">Troco rápido</span>
-            <button type="button" @click="quickChip('exato')" class="min-h-12 rounded-[999px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">Exato</button>
-            <button type="button" @click="quickChip('50')" class="min-h-12 rounded-[999px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">R$ 50</button>
-            <button type="button" @click="quickChip('100')" class="min-h-12 rounded-[999px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">R$ 100</button>
+            <button type="button" @click="quickChip('exato')" class="min-h-12 rounded-[8px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">Exato</button>
+            <button type="button" @click="quickChip('50')" class="min-h-12 rounded-[8px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">R$ 50</button>
+            <button type="button" @click="quickChip('100')" class="min-h-12 rounded-[8px] border border-border bg-card px-4 font-mono text-[13.5px] font-bold hover:border-accent-line hover:bg-accent">R$ 100</button>
         </div>
 
         <div class="mt-3 flex items-center gap-2.5">

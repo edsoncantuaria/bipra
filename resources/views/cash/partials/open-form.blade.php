@@ -1,5 +1,5 @@
 <div class="max-w-xl rounded-[16px] border border-border bg-card p-6 shadow-soft">
-    <span class="rounded-[999px] bg-warning/15 px-2.5 py-1 text-xs font-bold text-warning-text">Caixa fechado</span>
+    <span class="rounded-[8px] bg-warning/15 px-2.5 py-1 text-xs font-bold text-warning-text">Caixa fechado</span>
     <h2 class="mt-3 text-xl font-extrabold tracking-tight">Abrir novo turno</h2>
     <p class="mt-1 text-sm text-muted-foreground">Conte o dinheiro de troco que está na gaveta e registre a abertura. É a base da conferência no fechamento.</p>
 

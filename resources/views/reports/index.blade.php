@@ -29,7 +29,7 @@
 
     <form method="GET" class="flex flex-wrap items-center gap-2">
         @foreach($presets as $label => [$pf, $pt])
-            <a href="{{ route('reports.index', ['de' => $pf, 'ate' => $pt]) }}" class="inline-flex h-10 items-center rounded-[999px] border px-4 text-sm font-semibold {{ $from === $pf && $to === $pt ? 'border-foreground bg-foreground text-background' : 'border-border bg-card hover:bg-muted' }}">{{ $label }}</a>
+            <a href="{{ route('reports.index', ['de' => $pf, 'ate' => $pt]) }}" class="inline-flex h-10 items-center rounded-[8px] border px-4 text-sm font-semibold {{ $from === $pf && $to === $pt ? 'border-foreground bg-foreground text-background' : 'border-border bg-card hover:bg-muted' }}">{{ $label }}</a>
         @endforeach
         <span class="mx-1 hidden h-6 w-px bg-border sm:block"></span>
         <label class="sr-only" for="de">De</label>
@@ -96,8 +96,8 @@
             <h2 class="text-base font-bold tracking-tight">Limite anual MEI ({{ now()->year }})</h2>
             <span class="text-sm tabular-nums text-muted-foreground">{{ Money::format($report['year_revenue_cents']) }} de {{ Money::format($report['mei_limit_cents']) }}</span>
         </div>
-        <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow="{{ min(100, $report['mei_pct']) }}" aria-valuemin="0" aria-valuemax="100" aria-label="Uso do limite anual MEI">
-            <div class="h-full rounded-full {{ $report['mei_pct'] >= 80 ? 'bg-warning' : 'bg-success' }}" style="width: {{ max(1, min(100, $report['mei_pct'])) }}%"></div>
+        <div class="mt-3 h-2.5 overflow-hidden rounded-[8px] bg-muted" role="progressbar" aria-valuenow="{{ min(100, $report['mei_pct']) }}" aria-valuemin="0" aria-valuemax="100" aria-label="Uso do limite anual MEI">
+            <div class="h-full rounded-[8px] {{ $report['mei_pct'] >= 80 ? 'bg-warning' : 'bg-success' }}" style="width: {{ max(1, min(100, $report['mei_pct'])) }}%"></div>
         </div>
         <p class="mt-2 text-xs text-muted-foreground">{{ $report['mei_pct'] }}% do limite usado. {{ $report['mei_pct'] >= 80 ? 'Perto do teto: vale conversar com seu contador.' : 'Dentro do limite.' }}</p>
     </section>
@@ -117,7 +117,7 @@
                             <span class="font-semibold">{{ $label }}</span>
                             <span class="tabular-nums"><span class="font-semibold">{{ Money::format($val) }}</span> <span class="text-muted-foreground">· {{ $pct }}%</span></span>
                         </div>
-                        <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width: {{ $pct }}%"></div></div>
+                        <div class="mt-1.5 h-2 overflow-hidden rounded-[8px] bg-muted"><div class="h-full rounded-[8px] bg-primary" style="width: {{ $pct }}%"></div></div>
                     </div>
                 @endforeach
             </div>
@@ -171,7 +171,7 @@
                     @foreach($report['low_stock'] as $p)
                         <li class="flex items-center justify-between gap-3 py-2.5">
                             <span class="min-w-0 truncate font-semibold">{{ $p->displayName() }}</span>
-                            <span class="shrink-0 rounded-[999px] bg-warning/15 px-2.5 py-0.5 text-xs font-semibold text-warning-text">{{ $p->stock_qty }} · mín. {{ $p->min_stock_qty }}</span>
+                            <span class="shrink-0 rounded-[8px] bg-warning/15 px-2.5 py-0.5 text-xs font-semibold text-warning-text">{{ $p->stock_qty }} · mín. {{ $p->min_stock_qty }}</span>
                         </li>
                     @endforeach
                 </ul>

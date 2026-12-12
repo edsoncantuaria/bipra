@@ -64,7 +64,7 @@
             @foreach($filters as $key => $label)
                 <a
                     href="{{ route('receivables.index', array_filter(['status' => $key, 'q' => $search])) }}"
-                    class="inline-flex min-h-11 items-center rounded-[999px] border px-4 text-sm font-bold transition {{ $filter === $key ? 'border-foreground bg-foreground text-background' : 'border-border bg-card text-foreground hover:border-accent-line' }}"
+                    class="inline-flex min-h-11 items-center rounded-[8px] border px-4 text-sm font-bold transition {{ $filter === $key ? 'border-foreground bg-foreground text-background' : 'border-border bg-card text-foreground hover:border-accent-line' }}"
                 >{{ $label }}</a>
             @endforeach
         </div>
@@ -101,7 +101,7 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-bold text-foreground">{{ $sale->customer_name ?: 'Cliente não informado' }}</span>
                                 <a href="{{ route('receipts.show', $sale) }}" class="font-mono text-xs font-bold text-primary-text hover:underline">{{ $sale->formattedCode() }}</a>
-                                <span class="rounded-[999px] bg-muted px-2 py-0.5 font-mono text-[11px] font-bold text-muted-foreground">{{ $inst->label() }}</span>
+                                <span class="rounded-[8px] bg-muted px-2 py-0.5 font-mono text-[11px] font-bold text-muted-foreground">{{ $inst->label() }}</span>
                                 @if($inst->isPaid())
                                     <span class="key-badge key-paid"><x-icon name="check" class="h-3.5 w-3.5" />{{ $inst->statusLabel() }}</span>
                                 @elseif($isOverdue || $inst->isWrittenOff())

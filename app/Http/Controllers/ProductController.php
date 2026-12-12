@@ -12,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -29,6 +30,7 @@ class ProductController extends Controller
         'stock_qty' => ['required', 'integer', 'min:0', 'max:1000000'],
         'min_stock_qty' => ['required', 'integer', 'min:0', 'max:1000000'],
         'track_stock' => ['nullable', 'boolean'],
+        'photo' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
     ];
 
     public function __construct(private readonly StockService $stock) {}
@@ -87,7 +89,10 @@ class ProductController extends Controller
         $data = $request->validate(self::STORE_RULES);
         $categoryId = $this->categoryId($user, $data['category_name'] ?? null);
 
-        Product::create($this->productPayload($user, $data, $categoryId, $request->boolean('track_stock', true)));
+        $product = Product::create($this->productPayload($user, $data, $categoryId, $request->boolean('track_stock', true)));
+        if ($request->hasFile('photo')) {
+            $product->update(['photo_path' => $request->file('photo')->store('products', 'public')]);
+        }
 
         return back()->with('toast', 'Produto cadastrado com sucesso.');
     }
@@ -154,6 +159,38 @@ class ProductController extends Controller
         ]);
 
         return back()->with('toast', 'Produto atualizado.');
+    }
+
+    public function photo(Request $request, Product $product): RedirectResponse
+    {
+        Gate::authorize('manage-catalog');
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($product->store_id === $user->store_id, 404);
+
+        $request->validate([
+            'photo' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo_remove' => ['nullable', 'boolean'],
+        ]);
+
+        if ($request->boolean('photo_remove')) {
+            if ($product->photo_path) {
+                Storage::disk('public')->delete($product->photo_path);
+            }
+            $product->update(['photo_path' => null]);
+
+            return back()->with('toast', 'Foto do produto removida.');
+        }
+
+        if ($request->hasFile('photo')) {
+            $path = $request->file('photo')->store('products', 'public');
+            if ($product->photo_path) {
+                Storage::disk('public')->delete($product->photo_path);
+            }
+            $product->update(['photo_path' => $path]);
+        }
+
+        return back()->with('toast', 'Foto do produto salva.');
     }
 
     public function adjustStock(Request $request, Product $product): RedirectResponse|JsonResponse

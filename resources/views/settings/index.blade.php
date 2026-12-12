@@ -72,7 +72,7 @@
                 @foreach($team as $member)
                     <li class="flex items-center justify-between py-2.5">
                         <div>
-                            <div class="font-bold">{{ $member->name }} <span class="rounded-[999px] bg-muted px-2 py-0.5 text-[11px]">{{ $member->roleLabel() }}</span></div>
+                            <div class="font-bold">{{ $member->name }} <span class="rounded-[8px] bg-muted px-2 py-0.5 text-[11px]">{{ $member->roleLabel() }}</span></div>
                             <div class="text-muted-foreground">{{ $member->email }} · {{ $member->is_active ? 'Ativo' : 'Desativado' }}</div>
                         </div>
                         @if($canManageStore && $member->id !== $user->id)
