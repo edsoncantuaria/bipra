@@ -8,7 +8,7 @@
             id="pos_search"
             x-ref="searchInput"
             x-model="search"
-            type="search"
+            type="text"
             placeholder="Buscar ou bipar · Enter adiciona o 1º resultado"
             autocomplete="off"
             aria-label="Buscar ou bipar código de barras"

@@ -25,6 +25,7 @@ class Product extends Model
         'min_stock_qty',
         'track_stock',
         'is_active',
+        'photo_path',
     ];
 
     protected function casts(): array
@@ -57,6 +58,11 @@ class Product extends Model
     public function isLowStock(): bool
     {
         return $this->track_stock && $this->stock_qty <= $this->min_stock_qty;
+    }
+
+    public function photoUrl(): ?string
+    {
+        return $this->photo_path ? asset('storage/'.$this->photo_path) : null;
     }
 
     public function displayName(): string

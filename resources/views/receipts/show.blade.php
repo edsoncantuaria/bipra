@@ -22,13 +22,13 @@
 
     {{-- Navegação entre vendas do turno: troca o cupom sem sair da tela --}}
     <div class="no-print mb-4 flex items-center justify-center gap-2.5" role="group" aria-label="Navegar entre vendas do turno">
-        <button type="button" @click="prev()" :disabled="index === 0" data-testid="receipt-prev" aria-label="Venda anterior" class="h-12 w-12 shrink-0 rounded-full border border-border bg-card text-xl text-muted-foreground hover:border-accent-line hover:bg-accent hover:text-primary-text disabled:opacity-35 disabled:cursor-default">‹</button>
+        <button type="button" @click="prev()" :disabled="index === 0" data-testid="receipt-prev" aria-label="Venda anterior" class="h-12 w-12 shrink-0 rounded-[8px] border border-border bg-card text-xl text-muted-foreground hover:border-accent-line hover:bg-accent hover:text-primary-text disabled:opacity-35 disabled:cursor-default">‹</button>
         <div class="flex min-w-0 gap-1.5 overflow-x-auto py-0.5">
             <template x-for="(s, i) in sales" :key="s.id">
-                <button type="button" @click="go(i)" :aria-pressed="i === index ? 'true' : 'false'" :class="i === index ? 'bg-primary border-primary text-primary-foreground' : 'bg-card text-muted-foreground border-border hover:border-accent-line'" class="min-h-12 shrink-0 whitespace-nowrap rounded-[999px] border px-3.5 font-mono text-[13px] font-bold" x-text="s.code" :data-testid="'receipt-code-' + s.code"></button>
+                <button type="button" @click="go(i)" :aria-pressed="i === index ? 'true' : 'false'" :class="i === index ? 'bg-primary border-primary text-primary-foreground' : 'bg-card text-muted-foreground border-border hover:border-accent-line'" class="min-h-12 shrink-0 whitespace-nowrap rounded-[8px] border px-3.5 font-mono text-[13px] font-bold" x-text="s.code" :data-testid="'receipt-code-' + s.code"></button>
             </template>
         </div>
-        <button type="button" @click="next()" :disabled="index === sales.length - 1" data-testid="receipt-next" aria-label="Venda seguinte" class="h-12 w-12 shrink-0 rounded-full border border-border bg-card text-xl text-muted-foreground hover:border-accent-line hover:bg-accent hover:text-primary-text disabled:opacity-35 disabled:cursor-default">›</button>
+        <button type="button" @click="next()" :disabled="index === sales.length - 1" data-testid="receipt-next" aria-label="Venda seguinte" class="h-12 w-12 shrink-0 rounded-[8px] border border-border bg-card text-xl text-muted-foreground hover:border-accent-line hover:bg-accent hover:text-primary-text disabled:opacity-35 disabled:cursor-default">›</button>
     </div>
 
     {{-- Cupom na primeira vista (imprime SÓ ele) --}}

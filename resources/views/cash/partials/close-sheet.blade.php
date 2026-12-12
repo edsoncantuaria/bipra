@@ -16,7 +16,7 @@
 >
     <header class="flex items-center gap-3">
         <h2 id="close-sheet-title" class="mr-auto text-xl font-extrabold tracking-tight" x-text="sheetTitle"></h2>
-        <button type="button" @click="closeSheet()" aria-label="Fechar" class="h-12 w-12 rounded-full bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
+        <button type="button" @click="closeSheet()" aria-label="Fechar" class="h-12 w-12 rounded-[8px] bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
     </header>
 
     <div class="mt-3.5">

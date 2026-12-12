@@ -51,7 +51,7 @@
 @endphp
 
 {{-- Barra do app: marca, abas de texto e estado do caixa --}}
-<header class="appbar-shell sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+<header class="appbar-shell sticky top-0 z-40 border-b border-border bg-background">
     <div class="flex items-center gap-6 px-4 lg:px-8 h-[62px]">
         <a href="{{ route('pos.index') }}" class="flex items-center gap-2.5 font-extrabold tracking-tight">
             <img src="/brand/mark-light.svg" alt="" class="h-9 w-9 dark:hidden">
@@ -84,12 +84,12 @@
 
         <div class="ml-auto flex items-center gap-2.5">
             @if($cashOpen === true)
-                <span class="hidden items-center gap-1.5 rounded-[999px] bg-info/12 px-3 py-1 text-xs font-bold text-info sm:inline-flex">
-                    <span class="h-1.5 w-1.5 rounded-full bg-info"></span>
+                <span class="hidden items-center gap-1.5 rounded-[8px] bg-info/12 px-3 py-1 text-xs font-bold text-info sm:inline-flex">
+                    <span class="h-1.5 w-1.5 rounded-[8px] bg-info"></span>
                     Caixa #{{ $cashCode }} aberto
                 </span>
             @elseif($cashOpen === false)
-                <a href="{{ route('cash.index') }}" class="hidden rounded-[999px] bg-warning/15 px-3 py-1 text-xs font-bold text-warning-text hover:underline sm:inline-flex">Caixa fechado · abrir</a>
+                <a href="{{ route('cash.index') }}" class="hidden rounded-[8px] bg-warning/15 px-3 py-1 text-xs font-bold text-warning-text hover:underline sm:inline-flex">Caixa fechado · abrir</a>
             @endif
             <span class="hidden text-[13px] font-bold text-muted-foreground lg:inline">{{ $userName }}</span>
             <a href="{{ route('reports.index') }}" @can('view-reports') class="hidden h-9 items-center rounded-[8px] px-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex" @endcan>Relat.</a>
@@ -98,12 +98,12 @@
                 <svg class="h-4 w-4 icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg class="h-4 w-4 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             </button>
-            <button type="button" @click="pinModal = true" title="Trocar operador por PIN ({{ $userName }})" class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-foreground text-xs font-bold text-background hover:opacity-90">
+            <button type="button" @click="pinModal = true" class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-foreground text-xs font-bold text-background hover:opacity-90">
                 {{ $initials ?: 'OP' }}<span class="sr-only"> — Trocar operador por PIN</span>
             </button>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" aria-label="Sair da conta" title="Sair" class="flex h-9 w-9 items-center justify-center rounded-[10px] text-muted-foreground hover:bg-muted hover:text-foreground">
+                <button type="submit" aria-label="Sair da conta" class="flex h-9 w-9 items-center justify-center rounded-[10px] text-muted-foreground hover:bg-muted hover:text-foreground">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                 </button>
             </form>

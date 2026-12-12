@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/estoque', [ProductController::class, 'store'])->name('products.store');
     Route::put('/estoque/{product}', [ProductController::class, 'update'])->name('products.update');
     Route::post('/estoque/{product}/movimentar', [ProductController::class, 'adjustStock'])->name('products.adjust');
+    Route::post('/estoque/{product}/foto', [ProductController::class, 'photo'])->name('products.photo');
     Route::post('/estoque/importar', [ProductController::class, 'importCsv'])->name('products.import');
     Route::get('/estoque/exportar', [ProductController::class, 'exportCsv'])->name('products.export');
 

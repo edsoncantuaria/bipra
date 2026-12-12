@@ -56,7 +56,7 @@
                     <div class="text-xs font-bold">Escopos permitidos</div>
                     <div class="mt-1.5 flex flex-wrap gap-2">
                         @foreach($availableScopes as $scope)
-                            <label class="inline-flex items-center gap-1.5 rounded-[999px] border border-border bg-background px-3 py-1 text-[11px] font-semibold">
+                            <label class="inline-flex items-center gap-1.5 rounded-[8px] border border-border bg-background px-3 py-1 text-[11px] font-semibold">
                                 <input type="checkbox" name="scopes[]" value="{{ $scope }}" checked>
                                 {{ $scope }}
                             </label>
@@ -109,7 +109,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     @foreach($availableEvents as $ev)
-                        <label class="inline-flex items-center gap-1.5 rounded-[999px] border border-border bg-background px-3 py-1 text-[11px] font-semibold">
+                        <label class="inline-flex items-center gap-1.5 rounded-[8px] border border-border bg-background px-3 py-1 text-[11px] font-semibold">
                             <input type="checkbox" name="events[]" value="{{ $ev }}" checked>
                             {{ $ev }}
                         </label>

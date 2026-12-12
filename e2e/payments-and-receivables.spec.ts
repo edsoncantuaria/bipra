@@ -59,7 +59,8 @@ test('ciclo completo: à vista, crédito 3x, parcial sem cliente, entrada+2x, fi
     await addItem(page, 'Café em grãos torra média'); // R$ 34,90
     await page.getByTestId('open-pay').click();
     await sheet.getByRole('button', { name: 'Crédito' }).click();
-    await sheet.getByTestId('credit-installments').selectOption('3');
+    await sheet.getByTestId('credit-installments').click();
+    await sheet.locator('.ui-selecao-lista:not([hidden]) [role="option"][data-valor="3"]').click();
     await expect(sheet.getByTestId('credit-installment-preview')).toContainText('3x de R$');
 
     // Auditoria axe + overflow no pay-sheet (desktop e mobile 390)
@@ -84,7 +85,8 @@ test('ciclo completo: à vista, crédito 3x, parcial sem cliente, entrada+2x, fi
     await sheet.getByRole('button', { name: 'Pix' }).click();
     await sheet.getByLabel('Valor em Pix').fill('10,00');
     await sheet.getByTestId('toggle-receivable').click();
-    await sheet.getByTestId('receivable-count').selectOption('2');
+    await sheet.getByTestId('receivable-count').click();
+    await sheet.locator('.ui-selecao-lista:not([hidden]) [role="option"][data-valor="2"]').click();
     await sheet.getByTestId('pay-confirm').click();
     await expect(sheet.getByTestId('pay-error')).toBeVisible();
     await expect(sheet.getByTestId('pay-error')).toContainText('nome do cliente');
@@ -159,7 +161,8 @@ test('ciclo completo: à vista, crédito 3x, parcial sem cliente, entrada+2x, fi
     await addItem(page, 'Mel silvestre puro'); // R$ 28,00
     await page.getByTestId('open-pay').click();
     await sheet.getByTestId('toggle-receivable').click();
-    await sheet.getByTestId('receivable-count').selectOption('2');
+    await sheet.getByTestId('receivable-count').click();
+    await sheet.locator('.ui-selecao-lista:not([hidden]) [role="option"][data-valor="2"]').click();
     await sheet.getByTestId('pay-customer-name').fill('Carlos Prado');
     await sheet.getByTestId('pay-confirm').click();
     await expect(page.getByTestId('sale-done')).toBeVisible();

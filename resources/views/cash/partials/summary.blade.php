@@ -39,7 +39,7 @@
                         <span>
                             <a href="{{ route('receipts.show', $ps) }}" class="font-mono font-bold text-primary-text hover:underline">{{ $ps->formattedCode() }}</a>
                             · {{ $ps->customer_name ?: 'Cliente' }}
-                            <span class="ml-1 rounded-[999px] bg-warning/15 px-2 py-0.5 text-[10px] font-bold text-warning-text">Parcial</span>
+                            <span class="ml-1 rounded-[8px] bg-warning/15 px-2 py-0.5 text-[10px] font-bold text-warning-text">Parcial</span>
                         </span>
                         <span class="font-mono tabular-nums">
                             Recebido <strong>{{ Money::format($ps->netPaidCents()) }}</strong> · Resto <strong class="text-warning-text">{{ Money::format($ps->balance_cents) }}</strong>
