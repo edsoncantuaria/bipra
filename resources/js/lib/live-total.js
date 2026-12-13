@@ -24,6 +24,14 @@ function runFillet(el) {
     fillet.classList.add('run');
 }
 
+function runSettle(el) {
+    if (!el.classList.contains('visor-total') || REDUCED_MOTION()) return;
+
+    el.classList.remove('is-settling');
+    void el.offsetWidth;
+    el.classList.add('is-settling');
+}
+
 const states = new WeakMap();
 
 export function setLiveTotal(el, target) {
@@ -46,6 +54,9 @@ export function setLiveTotal(el, target) {
 
     if (state.raf) window.cancelAnimationFrame(state.raf);
     runFillet(el); // o filete cresce a cada mudança, não só no assentamento
+    if (state.value !== null) {
+        runSettle(el); // assinatura: total assenta no visor ao tocar ou zerar
+    }
 
     const from = state.value === null ? 0 : state.value;
     const start = performance.now();

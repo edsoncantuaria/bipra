@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="@yield('description', 'Bipra: PDV em Laravel com abertura e fechamento de caixa, estoque simples, recibo térmico e PDF, Pix BR Code e API plugável.')">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="@yield('theme_color', '#14110D')">
     <title>@yield('title', 'Bipra')</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -16,7 +16,7 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-background text-foreground antialiased">
+<body class="min-h-screen antialiased @yield('body_class', 'bg-background text-foreground')">
     @if(session('toast'))
         <div class="fixed top-4 left-1/2 z-50 -translate-x-1/2 rounded-[6px] border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-lg" role="status">
             {{ session('toast') }}

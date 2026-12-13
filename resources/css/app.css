@@ -1,6 +1,8 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 @import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
 @import '@fontsource/jetbrains-mono/700.css';
 @import './tokens.css';
 
@@ -30,8 +32,8 @@
     --text-6xl--line-height: 38px;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
-    --font-weight-bold: 600;
-    --font-weight-extrabold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
     --radius-xs: 4px;
     --radius-sm: 4px;
     --radius-md: 6px;
@@ -49,6 +51,18 @@
     --color-rail-foreground: var(--color-rail-foreground);
     --color-rail-muted: var(--color-rail-muted);
     --color-rail-border: var(--color-rail-border);
+    --color-counter: var(--color-counter);
+    --color-counter-surface: var(--color-counter-surface);
+    --color-counter-key: var(--color-counter-key);
+    --color-counter-border: var(--color-counter-border);
+    --color-counter-ink: var(--color-counter-ink);
+    --color-counter-muted: var(--color-counter-muted);
+    --color-counter-amber: var(--color-counter-amber);
+    --color-counter-amber-hi: var(--color-counter-amber-hi);
+    --color-counter-amber-ink: var(--color-counter-amber-ink);
+    --color-tape-paper: var(--color-tape-paper);
+    --color-tape-ink: var(--color-tape-ink);
+    --color-tape-muted: var(--color-tape-muted);
     --color-background: var(--color-background);
     --color-foreground: var(--color-foreground);
     --color-card: var(--color-card);
@@ -594,3 +608,202 @@
 input[type="search"]::-webkit-search-cancel-button { display: none; }
 .produto-foto { width: 100%; height: 84px; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }
 .estoque-foto { width: 40px; height: 40px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }
+
+/* ==========================================================================
+   Identidade de balcão: Caixa Registradora (landing + selo no app)
+   Campo dominante preto-de-balcão (#14110D), superfície #1A1712,
+   âmbar-tecla #E8B653, tinta creme #F3EDE2, fita serrilhada #F5EFE4.
+   ========================================================================== */
+
+.counter-landing {
+    background-color: var(--color-counter);
+    color: var(--color-counter-ink);
+}
+
+.register-chassis {
+    background-color: var(--color-counter-surface);
+    border: 1px solid var(--color-counter-border);
+    box-shadow:
+        inset 0 1px 0 rgb(243 237 226 / 0.06),
+        0 24px 48px rgb(0 0 0 / 0.42);
+}
+
+.register-visor {
+    position: relative;
+    background-color: #0D0B08;
+    border: 1px solid #3A3126;
+    box-shadow:
+        inset 0 4px 14px rgb(0 0 0 / 0.78),
+        0 1px 0 rgb(243 237 226 / 0.06);
+}
+
+.register-visor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgb(245 177 76 / 0.03) 0,
+        rgb(245 177 76 / 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+.visor-total {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--color-counter-amber-hi);
+    font-variant-numeric: tabular-nums;
+    transform-origin: left bottom;
+}
+
+.visor-total small {
+    font-family: var(--font-mono);
+    font-size: 0.38em;
+    font-weight: 600;
+    color: var(--color-counter-muted);
+    margin-right: 0.28em;
+    letter-spacing: 0.02em;
+}
+
+.visor-total.is-settling {
+    animation: visor-settle 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes visor-settle {
+    0% {
+        opacity: 0.7;
+        transform: translateY(-5px) scale(1.018);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(1px) scale(0.996);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.counter-landing .fillet {
+    height: 3px;
+    background-color: var(--color-counter-amber);
+}
+
+.register-cta {
+    background-color: var(--color-counter-amber);
+    color: var(--color-counter-amber-ink);
+    border: 1px solid var(--color-counter-amber-hi);
+    box-shadow:
+        0 4px 0 #8F641B,
+        inset 0 1px 0 rgb(255 248 225 / 0.45);
+    transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.register-cta:hover {
+    background-color: var(--color-counter-amber-hi);
+    transform: translateY(-1px);
+    box-shadow:
+        0 5px 0 #8F641B,
+        inset 0 1px 0 rgb(255 248 225 / 0.55);
+}
+
+.register-cta:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 1px 0 #8F641B,
+        inset 0 1px 0 rgb(255 248 225 / 0.3);
+}
+
+.register-key {
+    background-color: var(--color-counter-key);
+    color: var(--color-counter-ink);
+    border: 1px solid var(--color-counter-border);
+    box-shadow:
+        0 3px 0 #090705,
+        inset 0 1px 0 rgb(243 237 226 / 0.06);
+    transition: transform 110ms ease, box-shadow 110ms ease, border-color 110ms ease, background-color 110ms ease;
+}
+
+.register-key:hover {
+    background-color: #2B241C;
+    border-color: var(--color-counter-amber);
+    transform: translateY(-1px);
+    box-shadow:
+        0 4px 0 #090705,
+        inset 0 1px 0 rgb(243 237 226 / 0.1);
+}
+
+.register-key:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #090705;
+}
+
+.register-key-active {
+    border-color: var(--color-counter-amber);
+}
+
+.tape-slot {
+    height: 12px;
+    border-radius: 6px;
+    background-color: #090705;
+    border: 1px solid var(--color-counter-border);
+    box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.85);
+}
+
+.thermal-tape {
+    position: relative;
+    background-color: var(--color-tape-paper);
+    color: var(--color-tape-ink);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.45);
+}
+
+.thermal-tape::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 14px;
+    background: linear-gradient(to bottom, rgb(20 17 13 / 0.18), transparent);
+    pointer-events: none;
+}
+
+.thermal-tape::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 10px;
+    background:
+        linear-gradient(135deg, var(--color-tape-paper) 50%, transparent 50%) 0 0 / 14px 10px repeat-x,
+        linear-gradient(225deg, var(--color-tape-paper) 50%, transparent 50%) 0 0 / 14px 10px repeat-x;
+    pointer-events: none;
+}
+
+.counter-screen-frame {
+    background-color: var(--color-counter-surface);
+    border: 1px solid var(--color-counter-border);
+    box-shadow: 0 16px 36px rgb(0 0 0 / 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .visor-total.is-settling {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .register-cta,
+    .register-key {
+        transition: none !important;
+    }
+    .register-cta:hover,
+    .register-cta:active,
+    .register-key:hover,
+    .register-key:active {
+        transform: none !important;
+    }
+}
