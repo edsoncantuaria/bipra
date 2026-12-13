@@ -40,7 +40,7 @@
 
             {{-- O secundário fica em acordeões, um aberto por vez --}}
             <div class="flex flex-col gap-3 pt-2">
-                <details name="fechamento" class="group rounded-[16px] border border-border bg-card shadow-soft">
+                <details name="fechamento" class="group rounded-[6px] border border-border bg-card shadow-soft">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 px-[22px] py-4 text-[15.5px] font-extrabold">
                         Resumo do turno
                         <span class="text-xl text-muted-foreground transition-transform rotate-90 group-open:-rotate-90" aria-hidden="true">›</span>
@@ -50,7 +50,7 @@
                     </div>
                 </details>
 
-                <details name="fechamento" class="group rounded-[16px] border border-border bg-card shadow-soft">
+                <details name="fechamento" class="group rounded-[6px] border border-border bg-card shadow-soft">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 px-[22px] py-4 text-[15.5px] font-extrabold">
                         Por forma de pagamento
                         <span class="text-xl text-muted-foreground transition-transform rotate-90 group-open:-rotate-90" aria-hidden="true">›</span>
@@ -60,7 +60,7 @@
                     </div>
                 </details>
 
-                <details name="fechamento" class="group rounded-[16px] border border-border bg-card shadow-soft">
+                <details name="fechamento" class="group rounded-[6px] border border-border bg-card shadow-soft">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 px-[22px] py-4 text-[15.5px] font-extrabold">
                         Movimentações do turno
                         <span class="text-xl text-muted-foreground transition-transform rotate-90 group-open:-rotate-90" aria-hidden="true">›</span>
@@ -70,7 +70,7 @@
                     </div>
                 </details>
 
-                <details name="fechamento" class="group rounded-[16px] border border-border bg-card shadow-soft">
+                <details name="fechamento" class="group rounded-[6px] border border-border bg-card shadow-soft">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-2.5 px-[22px] py-4 text-[15.5px] font-extrabold">
                         Histórico de turnos
                         <span class="text-xl text-muted-foreground transition-transform rotate-90 group-open:-rotate-90" aria-hidden="true">›</span>

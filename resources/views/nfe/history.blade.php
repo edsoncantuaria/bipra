@@ -14,7 +14,7 @@
         <a href="{{ route('nfe.create') }}" class="inline-flex h-10 items-center rounded-[8px] bg-primary px-4 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-95">Nova entrada por NF-e</a>
     </div>
 
-    <section class="overflow-hidden rounded-[12px] border border-border bg-card shadow-soft">
+    <section class="overflow-hidden rounded-[6px] border border-border bg-card shadow-soft">
         @if($imports->isEmpty())
             <div class="px-6 py-14 text-center">
                 <div class="text-base font-bold">Nenhuma NF-e importada</div>

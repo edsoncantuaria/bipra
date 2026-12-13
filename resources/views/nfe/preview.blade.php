@@ -54,7 +54,7 @@
     </div>
 
     @if($alreadyImported)
-        <div class="rounded-[12px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground" role="alert">
+        <div class="rounded-[6px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground" role="alert">
             <p class="font-semibold">Esta NF-e já foi importada nesta loja.</p>
             <p class="mt-1 text-muted-foreground">Importada em {{ $alreadyImported->imported_at?->format('d/m/Y H:i') }} (nota {{ $alreadyImported->number }}{{ $alreadyImported->series ? '/série '.$alreadyImported->series : '' }}). A importação repetida está bloqueada.</p>
         </div>
@@ -63,19 +63,19 @@
     @if($hasErrors || ! empty($warningsList))
         <section class="space-y-2" aria-label="Validação da nota" aria-live="polite">
             @foreach($errorsList as $error)
-                <div class="rounded-[12px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
+                <div class="rounded-[6px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
                     <span class="font-semibold">Erro:</span> {{ $error }}
                 </div>
             @endforeach
             @foreach($warningsList as $warning)
-                <div class="rounded-[12px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground" role="status">
+                <div class="rounded-[6px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground" role="status">
                     <span class="font-semibold">Aviso:</span> {{ $warning }}
                 </div>
             @endforeach
         </section>
     @endif
 
-    <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft sm:p-6">
+    <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ $nfe->modelLabel() }} · Natureza</p>
@@ -132,7 +132,7 @@
 
     <form method="POST" action="{{ route('nfe.apply') }}" x-ref="applyForm">
         @csrf
-        <section class="overflow-hidden rounded-[12px] border border-border bg-card shadow-soft">
+        <section class="overflow-hidden rounded-[6px] border border-border bg-card shadow-soft">
             <div class="border-b border-border px-5 py-4">
                 <h2 class="text-base font-bold tracking-tight">Itens da nota</h2>
                 <p class="mt-1 text-sm text-muted-foreground">Para cada item, escolha se deve somar ao estoque de um produto existente, criar um produto novo ou ser ignorado.</p>

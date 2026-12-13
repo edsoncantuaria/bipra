@@ -16,7 +16,7 @@
 >
     <header class="flex items-center gap-3">
         <h2 id="close-sheet-title" class="mr-auto text-xl font-extrabold tracking-tight" x-text="sheetTitle"></h2>
-        <button type="button" @click="closeSheet()" aria-label="Fechar" class="h-12 w-12 rounded-[8px] bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
+        <button type="button" @click="closeSheet()" aria-label="Fechar" class="h-12 w-12 rounded-[8px] bg-muted text-[18px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
     </header>
 
     <div class="mt-3.5">
@@ -49,7 +49,7 @@
             x-model="reason"
             rows="3"
             placeholder="Ex.: troco pago errado / nota esquecida na gaveta…"
-            class="mt-1.5 min-h-[84px] w-full rounded-[12px] border border-input bg-background p-3 text-sm resize-y focus:border-accent-line focus:shadow-[0_0_0_3px_rgb(138_90_0_/_0.10)] focus:outline-none"
+            class="mt-1.5 min-h-[84px] w-full rounded-[6px] border border-input bg-background p-3 text-sm resize-y focus:border-accent-line focus:shadow-[0_0_0_3px_rgb(138_90_0_/_0.10)] focus:outline-none"
         ></textarea>
     </div>
 
@@ -60,7 +60,7 @@
         data-testid="close-sheet-confirm"
         @click="confirmClose($event)"
         :disabled="!canConfirm"
-        class="mt-3 h-14 w-full rounded-[12px] bg-primary text-base font-extrabold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--color-border)]"
+        class="mt-3 h-14 w-full rounded-[6px] bg-primary text-base font-extrabold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--color-border)]"
         x-text="sheetMode === 'motivo' && reason.trim() === '' ? 'Justifique a diferença para fechar' : (sheetMode === 'motivo' ? 'Confirmar fechamento com diferença' : 'Confirmar fechamento')"
     ></button>
 </section>

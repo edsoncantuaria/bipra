@@ -8,31 +8,29 @@ const publicBrandDir = path.join(root, 'public', 'brand');
 fs.mkdirSync(designLogoDir, { recursive: true });
 fs.mkdirSync(publicBrandDir, { recursive: true });
 
-const receipt = (paper, line, total) => `  <path d="M17 11h30v42l-3.75-3.5L39.5 53l-3.75-3.5L32 53l-3.75-3.5L24.5 53l-3.75-3.5L17 53Z" fill="${paper}"/>
-  <rect x="22" y="19" width="20" height="3" rx="1.5" fill="${line}"/>
-  <rect x="22" y="26" width="13" height="3" rx="1.5" fill="${line}" opacity="0.55"/>
-  <rect x="22" y="34" width="20" height="6" rx="3" fill="${total}"/>`;
+const receipt = (paper, line, total) => `  <path d="M16 20h32M16 32h32M16 44h20" stroke="${paper}" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="46" cy="44" r="4" fill="${total}"/>`;
 
 const makeMark = (bg, paper, line, total) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="${bg}"/>
+  <rect width="64" height="64" rx="12" fill="${bg}"/>
 ${receipt(paper, line, total)}
 </svg>
 `;
 
 const makeWordmark = (bg, paper, line, total, textCol) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="${bg}"/>
+  <rect width="64" height="64" rx="12" fill="${bg}"/>
 ${receipt(paper, line, total)}
-  <text x="80" y="43" fill="${textCol}" font-family="Manrope, system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.4">Bipra</text>
+  <text x="80" y="43" fill="${textCol}" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.4">Bipra</text>
 </svg>
 `;
 
 const files = {
-  'mark-light.svg': makeMark('#E8B653', '#14110D', '#F3EDE2', '#E8B653'),
-  'mark-dark.svg': makeMark('#E8B653', '#14110D', '#F3EDE2', '#E8B653'),
-  'mark-mono.svg': makeMark('#E8B653', '#14110D', '#F3EDE2', '#E8B653'),
-  'logo-light.svg': makeWordmark('#E8B653', '#14110D', '#F3EDE2', '#E8B653', '#14110D'),
-  'logo-dark.svg': makeWordmark('#E8B653', '#14110D', '#F3EDE2', '#E8B653', '#F3EDE2'),
-  'logo-mono.svg': makeWordmark('#E8B653', '#14110D', '#F3EDE2', '#E8B653', '#E8B653'),
+  'mark-light.svg': makeMark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309'),
+  'mark-dark.svg': makeMark('#E6E9ED', '#16191D', '#16191D', '#B45309'),
+  'mark-mono.svg': makeMark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309'),
+  'logo-light.svg': makeWordmark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309', '#1A1D21'),
+  'logo-dark.svg': makeWordmark('#E6E9ED', '#16191D', '#16191D', '#B45309', '#E6E9ED'),
+  'logo-mono.svg': makeWordmark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309', '#1A1D21'),
 };
 
 for (const [name, content] of Object.entries(files)) {

@@ -31,7 +31,7 @@
     </div>
 
     @if($summary['partial_sales']->isNotEmpty())
-        <div class="mt-2 rounded-[12px] border border-border bg-background p-3.5" data-testid="cash-partial-sales">
+        <div class="mt-2 rounded-[6px] border border-border bg-background p-3.5" data-testid="cash-partial-sales">
             <div class="text-xs font-extrabold uppercase tracking-[0.08em] text-muted-foreground">Vendas parciais do turno</div>
             <ul class="mt-2 divide-y divide-border text-xs">
                 @foreach($summary['partial_sales'] as $ps)

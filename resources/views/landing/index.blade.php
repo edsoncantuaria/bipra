@@ -17,9 +17,9 @@
 
 @section('content')
 @php
-    $shot = 'shot block h-auto w-full rounded-[12px] border border-border bg-card shadow-soft';
-    $btnPrimary = 'inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-primary px-6 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover';
-    $btnGhost = 'inline-flex h-12 items-center justify-center gap-2 rounded-[12px] border border-input px-5 text-sm font-bold text-foreground hover:bg-muted';
+    $shot = 'shot block h-auto w-full rounded-[6px] border border-border bg-card shadow-soft';
+    $btnPrimary = 'inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-primary px-6 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover';
+    $btnGhost = 'inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-input px-5 text-sm font-bold text-foreground hover:bg-muted';
     $langUrl = $locale === 'en' ? route('landing') : route('landing.en');
 @endphp
 
@@ -31,7 +31,7 @@
         <a href="{{ $locale === 'en' ? route('landing.en') : route('landing') }}" class="flex items-center gap-2.5 font-extrabold tracking-tight">
             <img src="/brand/mark-dark.svg" alt="" width="36" height="36" class="h-9 w-9 rounded-[8px] dark:hidden">
             <img src="/brand/mark-light.svg" alt="" width="36" height="36" class="hidden h-9 w-9 rounded-[8px] dark:block">
-            <span class="text-[17px]">Bipra</span>
+            <span class="text-[16px]">Bipra</span>
         </a>
 
         <nav aria-label="{{ __('landing.common.nav_label') }}" class="ml-auto flex items-center gap-0.5">
@@ -44,7 +44,7 @@
                 <x-icon name="moon" class="h-5 w-5 icon-moon" /><x-icon name="sun" class="h-5 w-5 icon-sun" />
             </button>
             <a href="{{ route('login') }}" class="hidden h-11 items-center rounded-[8px] px-2.5 text-sm font-bold hover:bg-muted sm:inline-flex">{{ __('landing.common.login') }}</a>
-            <a href="{{ route('register') }}" class="inline-flex h-11 items-center rounded-[12px] bg-primary px-3.5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">{{ __('landing.common.register_short') }}</a>
+            <a href="{{ route('register') }}" class="inline-flex h-11 items-center rounded-[6px] bg-primary px-3.5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">{{ __('landing.common.register_short') }}</a>
         </nav>
     </div>
 </header>

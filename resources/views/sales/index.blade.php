@@ -6,25 +6,25 @@
 <div class="mx-auto max-w-[1100px] space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-            <h1 class="text-[27px] font-extrabold tracking-tight">Vendas e recibos</h1>
+            <h1 class="text-[20px] font-extrabold tracking-tight">Vendas e recibos</h1>
             <p class="mt-1 text-sm text-muted-foreground">Consulte vendas, imprima segunda via térmica/PDF ou compartilhe por link.</p>
         </div>
-        <a href="{{ route('pos.index') }}" class="inline-flex h-12 items-center rounded-[12px] bg-primary px-5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Nova venda</a>
+        <a href="{{ route('pos.index') }}" class="inline-flex h-12 items-center rounded-[6px] bg-primary px-5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Nova venda</a>
     </div>
 
     <form method="GET" class="flex flex-wrap gap-2">
-        <input name="q" value="{{ $search }}" placeholder="Buscar nº do recibo ou cliente..." aria-label="Buscar venda" class="h-12 w-64 rounded-[12px] border border-border bg-card px-3.5 text-sm">
-        <select name="status" aria-label="Filtrar por status" class="h-12 rounded-[12px] border border-border bg-card px-3 text-sm font-bold">
+        <input name="q" value="{{ $search }}" placeholder="Buscar nº do recibo ou cliente..." aria-label="Buscar venda" class="h-12 w-64 rounded-[6px] border border-border bg-card px-3.5 text-sm">
+        <select name="status" aria-label="Filtrar por status" class="h-12 rounded-[6px] border border-border bg-card px-3 text-sm font-bold">
             <option value="">Todos os status</option>
             <option value="completed" @selected($status === 'completed')>Quitadas</option>
             <option value="partial" @selected($status === 'partial')>Parciais</option>
             <option value="written_off" @selected($status === 'written_off')>Encerradas por perda</option>
             <option value="cancelled" @selected($status === 'cancelled')>Canceladas</option>
         </select>
-        <button type="submit" class="h-12 rounded-[12px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Filtrar</button>
+        <button type="submit" class="h-12 rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Filtrar</button>
     </form>
 
-    <section class="overflow-hidden rounded-[16px] border border-border bg-card shadow-soft">
+    <section class="overflow-hidden rounded-[6px] border border-border bg-card shadow-soft">
         @if($sales->isEmpty())
             <div class="py-8 text-center">
                 <div class="text-base font-bold">Nenhuma venda registrada</div>

@@ -41,7 +41,7 @@
     </form>
 
     {{-- Faturamento + série diária --}}
-    <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
                 <div class="text-sm font-medium text-muted-foreground">Vendido no período</div>
@@ -91,7 +91,7 @@
     </section>
 
     @if($store->mei_enabled)
-    <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft">
+    <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h2 class="text-base font-bold tracking-tight">Limite anual MEI ({{ now()->year }})</h2>
             <span class="text-sm tabular-nums text-muted-foreground">{{ Money::format($report['year_revenue_cents']) }} de {{ Money::format($report['mei_limit_cents']) }}</span>
@@ -104,7 +104,7 @@
     @endif
 
     <div class="grid gap-6 lg:grid-cols-2">
-        <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft">
             <h2 class="text-base font-bold tracking-tight">Por forma de pagamento</h2>
             <div class="mt-4 space-y-3.5">
                 @foreach($paymentMethods as $key => $label)
@@ -123,7 +123,7 @@
             </div>
         </section>
 
-        <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft">
             <h2 class="text-base font-bold tracking-tight">Mais vendidos</h2>
             @if($report['top_products']->isEmpty())
                 <p class="mt-3 text-sm text-muted-foreground">Sem vendas no período selecionado.</p>
@@ -143,7 +143,7 @@
             @endif
         </section>
 
-        <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft">
             <h2 class="text-base font-bold tracking-tight">Fechamentos de caixa</h2>
             @if($report['cash_differences']->isEmpty())
                 <p class="mt-3 text-sm text-muted-foreground">Nenhum caixa fechado no período.</p>
@@ -162,7 +162,7 @@
             @endif
         </section>
 
-        <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft">
             <h2 class="text-base font-bold tracking-tight">Estoque baixo</h2>
             @if($report['low_stock']->isEmpty())
                 <p class="mt-3 text-sm font-semibold text-success">Todos os produtos estão acima do mínimo.</p>

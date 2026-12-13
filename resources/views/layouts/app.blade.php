@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Painel de balcão do Bipra para venda rápida, caixa do dia, estoque e recibos.">
-    <meta name="theme-color" content="#E8B653">
+    <meta name="theme-color" content="#FFFFFF">
     <title>@yield('title', 'Bipra')</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
@@ -56,7 +56,7 @@
         <a href="{{ route('pos.index') }}" class="flex items-center gap-2.5 font-extrabold tracking-tight">
             <img src="/brand/mark-light.svg" alt="" class="h-9 w-9 dark:hidden">
             <img src="/brand/mark-dark.svg" alt="" class="hidden h-9 w-9 dark:block">
-            <span class="text-[17px]">Bipra</span>
+            <span class="text-[16px]">Bipra</span>
         </a>
 
         <nav aria-label="Principal" class="hidden h-full items-stretch gap-0.5 sm:flex">
@@ -94,16 +94,16 @@
             <span class="hidden text-[13px] font-bold text-muted-foreground lg:inline">{{ $userName }}</span>
             <a href="{{ route('reports.index') }}" @can('view-reports') class="hidden h-9 items-center rounded-[8px] px-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex" @endcan>Relat.</a>
             <a href="{{ route('settings.index') }}" class="hidden h-9 items-center rounded-[8px] px-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex">Config.</a>
-            <button type="button" onclick="window.posTheme.toggle()" aria-label="Alternar tema claro e escuro" class="flex h-9 w-9 items-center justify-center rounded-[10px] border border-input text-muted-foreground hover:bg-muted hover:text-foreground">
+            <button type="button" onclick="window.posTheme.toggle()" aria-label="Alternar tema claro e escuro" class="flex h-9 w-9 items-center justify-center rounded-[6px] border border-input text-muted-foreground hover:bg-muted hover:text-foreground">
                 <svg class="h-4 w-4 icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg class="h-4 w-4 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             </button>
-            <button type="button" @click="pinModal = true" class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-foreground text-xs font-bold text-background hover:opacity-90">
+            <button type="button" @click="pinModal = true" class="flex h-9 w-9 items-center justify-center rounded-[6px] bg-foreground text-xs font-bold text-background hover:opacity-90">
                 {{ $initials ?: 'OP' }}<span class="sr-only"> — Trocar operador por PIN</span>
             </button>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" aria-label="Sair da conta" class="flex h-9 w-9 items-center justify-center rounded-[10px] text-muted-foreground hover:bg-muted hover:text-foreground">
+                <button type="submit" aria-label="Sair da conta" class="flex h-9 w-9 items-center justify-center rounded-[6px] text-muted-foreground hover:bg-muted hover:text-foreground">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                 </button>
             </form>
@@ -113,7 +113,7 @@
 
 <main class="px-4 pb-[calc(var(--nav-h)+40px)] pt-5 sm:pb-10 lg:px-8 lg:pt-6 lg:pb-8">
     @if($errors->any())
-        <div class="mb-4 rounded-[16px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" role="alert">
+        <div class="mb-4 rounded-[6px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" role="alert">
             <ul class="list-disc space-y-1 pl-4">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -151,19 +151,19 @@
 
 {{-- Modal troca rápida de operador por PIN --}}
 <div x-show="pinModal" x-transition class="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 p-4 sm:items-center" style="display:none" @click.self="pinModal = false">
-    <div class="w-full max-w-sm rounded-[16px] border border-border bg-card p-6 shadow-float">
+    <div class="w-full max-w-sm rounded-[6px] border border-border bg-card p-6 shadow-float">
         <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold tracking-tight">Trocar operador por PIN</h2>
-            <button type="button" @click="pinModal = false" class="rounded-[10px] px-2.5 py-1 text-sm font-bold text-muted-foreground hover:bg-muted">Fechar</button>
+            <button type="button" @click="pinModal = false" class="rounded-[6px] px-2.5 py-1 text-sm font-bold text-muted-foreground hover:bg-muted">Fechar</button>
         </div>
         <p class="mt-1 text-xs text-muted-foreground">Operador atual: <strong>{{ $userName }}</strong> ({{ auth()->user()->roleLabel() }}). Digite outro PIN para assumir o balcão.</p>
         <form method="POST" action="{{ route('operator.pin') }}" class="mt-4 space-y-4">
             @csrf
             <div>
                 <label for="operator_pin" class="block text-xs font-bold text-foreground">PIN do operador</label>
-                <input id="operator_pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required autofocus class="mt-1 h-11 w-full rounded-[10px] border border-input bg-background px-3 text-center font-mono text-lg font-bold tracking-widest">
+                <input id="operator_pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required autofocus class="mt-1 h-11 w-full rounded-[6px] border border-input bg-background px-3 text-center font-mono text-lg font-bold tracking-widest">
             </div>
-            <button type="submit" class="h-12 w-full rounded-[12px] bg-primary text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">
+            <button type="submit" class="h-12 w-full rounded-[6px] bg-primary text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">
                 Assumir balcão
             </button>
         </form>

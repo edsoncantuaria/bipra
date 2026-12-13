@@ -18,11 +18,11 @@
 >
     <header class="flex items-center gap-3">
         <h2 id="pay-title" class="mr-auto text-xl font-extrabold tracking-tight">Receber <span class="tabular-nums" x-text="window.formatBrl(totalCents)"></span></h2>
-        <button type="button" @click="closeTender()" aria-label="Fechar pagamento" class="h-12 w-12 rounded-[8px] bg-muted text-[19px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
+        <button type="button" @click="closeTender()" aria-label="Fechar pagamento" class="h-12 w-12 rounded-[8px] bg-muted text-[18px] text-muted-foreground hover:bg-secondary hover:text-foreground">×</button>
     </header>
     <p class="mt-0.5 text-[13.5px] text-muted-foreground">Toque num método para lançar o que falta, misture formas ou deixe um resto a receber.</p>
 
-    <div class="mt-3.5 flex flex-col gap-2 rounded-[12px] bg-background p-3.5">
+    <div class="mt-3.5 flex flex-col gap-2 rounded-[6px] bg-background p-3.5">
         <div class="text-sm font-semibold text-muted-foreground" aria-live="polite">
             Pago <strong class="text-foreground tabular-nums" x-text="window.formatBrl(paidCents)"></strong> de <strong class="text-foreground tabular-nums" x-text="window.formatBrl(totalCents)"></strong><template x-if="remainingCents > 0"><span> · faltam <strong class="text-warning tabular-nums" x-text="window.formatBrl(remainingCents)"></strong></span></template><template x-if="totalCents > 0 && remainingCents === 0"><span class="text-success font-bold"> · venda coberta</span></template>
         </div>
@@ -35,7 +35,7 @@
             @click="launchMethod('cash')"
             :aria-pressed="isLaunched('cash') ? 'true' : 'false'"
             :class="isLaunched('cash') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
-            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[6px] border text-[13.5px] font-extrabold"
         >
             <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-cash" aria-hidden="true"></span>
             Dinheiro
@@ -45,7 +45,7 @@
             @click="launchMethod('pix')"
             :aria-pressed="isLaunched('pix') ? 'true' : 'false'"
             :class="isLaunched('pix') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
-            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[6px] border text-[13.5px] font-extrabold"
         >
             <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-pix" aria-hidden="true"></span>
             Pix
@@ -55,7 +55,7 @@
             @click="launchMethod('debit')"
             :aria-pressed="isLaunched('debit') ? 'true' : 'false'"
             :class="isLaunched('debit') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
-            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[6px] border text-[13.5px] font-extrabold"
         >
             <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-debit" aria-hidden="true"></span>
             Débito
@@ -65,7 +65,7 @@
             @click="launchMethod('credit')"
             :aria-pressed="isLaunched('credit') ? 'true' : 'false'"
             :class="isLaunched('credit') ? 'bg-accent border-primary text-primary-text' : 'bg-card border-[1.5px] border-border hover:border-accent-line'"
-            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[12px] border text-[13.5px] font-extrabold"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-[6px] border text-[13.5px] font-extrabold"
         >
             <span class="h-[9px] w-[9px] rounded-[8px] bg-pay-credit" aria-hidden="true"></span>
             Crédito
@@ -75,7 +75,7 @@
     {{-- Linhas lançadas --}}
     <div class="mt-3 flex flex-col gap-1.5">
         <template x-for="(row, idx) in payRows" :key="row.method">
-            <div class="rounded-[12px] bg-background px-3.5 py-2">
+            <div class="rounded-[6px] bg-background px-3.5 py-2">
                 <div class="flex items-center gap-2.5">
                     <span class="h-[9px] w-[9px] shrink-0 rounded-[8px]" :class="{ 'bg-pay-cash': row.method === 'cash', 'bg-pay-pix': row.method === 'pix', 'bg-pay-debit': row.method === 'debit', 'bg-pay-credit': row.method === 'credit' }" aria-hidden="true"></span>
                     <span class="text-sm font-bold" x-text="row.label"></span>
@@ -140,28 +140,28 @@
                 :value="window.formatPadCents(receivedCents)"
                 @input="setReceivedValue($event.target.value)"
                 aria-label="Valor recebido em dinheiro"
-                class="h-14 min-w-0 flex-1 rounded-[12px] border border-input bg-card px-4 text-right font-mono text-xl font-bold tabular-nums focus:border-accent-line focus:shadow-[0_0_0_3px_rgb(138_90_0_/_0.10)] focus:outline-none"
+                class="h-14 min-w-0 flex-1 rounded-[6px] border border-input bg-card px-4 text-right font-mono text-xl font-bold tabular-nums focus:border-accent-line focus:shadow-[0_0_0_3px_rgb(138_90_0_/_0.10)] focus:outline-none"
             >
         </div>
 
         <div class="mt-3 grid grid-cols-3 gap-2" aria-label="Teclado de valores recebidos em dinheiro">
             @foreach(['7', '8', '9', '4', '5', '6', '1', '2', '3', ',', '0', 'back'] as $k)
                 @if($k === 'back')
-                    <button type="button" @click="pressPad('back')" aria-label="Apagar último dígito" class="min-h-14 rounded-[12px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">⌫</button>
+                    <button type="button" @click="pressPad('back')" aria-label="Apagar último dígito" class="min-h-14 rounded-[6px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">⌫</button>
                 @elseif($k === ',')
-                    <button type="button" @click="pressPad(',')" class="min-h-14 rounded-[12px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">,</button>
+                    <button type="button" @click="pressPad(',')" class="min-h-14 rounded-[6px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">,</button>
                 @else
-                    <button type="button" @click="pressPad('{{ $k }}')" class="min-h-14 rounded-[12px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">{{ $k }}</button>
+                    <button type="button" @click="pressPad('{{ $k }}')" class="min-h-14 rounded-[6px] border border-border bg-card font-mono text-xl font-bold hover:bg-muted">{{ $k }}</button>
                 @endif
             @endforeach
         </div>
 
-        <div x-show="remainingCents === 0" class="mt-3.5 flex items-baseline justify-between gap-2.5 rounded-[12px] bg-accent p-4">
+        <div x-show="remainingCents === 0" class="mt-3.5 flex items-baseline justify-between gap-2.5 rounded-[6px] bg-accent p-4">
             <span class="flex flex-col gap-0.5 text-sm font-extrabold text-primary-text">
                 Troco a devolver
                 <small class="text-xs font-semibold text-muted-foreground">Antes de confirmar — ninguém faz conta de cabeça</small>
             </span>
-            <span class="text-[44px] font-extrabold leading-none tabular-nums tracking-tight max-[480px]:text-4xl" data-testid="pay-change"><small class="mr-1 text-[21px] font-bold text-muted-foreground">R$</small><span x-text="(changeCents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"></span></span>
+            <span class="text-[28px] font-extrabold leading-none tabular-nums tracking-tight max-[480px]:text-4xl" data-testid="pay-change"><small class="mr-1 text-[21px] font-bold text-muted-foreground">R$</small><span x-text="(changeCents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"></span></span>
         </div>
     </div>
 
@@ -173,13 +173,13 @@
             :aria-pressed="allowPartial ? 'true' : 'false'"
             data-testid="toggle-receivable"
             :class="allowPartial ? 'border-primary bg-accent text-primary-text' : 'border-border bg-card text-foreground hover:border-accent-line'"
-            class="flex min-h-12 w-full items-center justify-between gap-2 rounded-[12px] border px-3.5 text-sm font-extrabold"
+            class="flex min-h-12 w-full items-center justify-between gap-2 rounded-[6px] border px-3.5 text-sm font-extrabold"
         >
             <span x-text="paidCents === 0 ? 'Vender fiado (sem entrada)' : 'Deixar resto a receber · ' + window.formatBrl(remainingCents)"></span>
             <span class="text-xs font-bold" x-text="allowPartial ? 'Ativo' : 'Ativar'"></span>
         </button>
 
-        <div x-show="allowPartial" style="display:none" class="mt-2.5 space-y-3 rounded-[12px] border border-border bg-background p-3.5" data-testid="receivable-box">
+        <div x-show="allowPartial" style="display:none" class="mt-2.5 space-y-3 rounded-[6px] border border-border bg-background p-3.5" data-testid="receivable-box">
             <div>
                 <label for="pay_customer_name" class="block text-xs font-extrabold text-foreground">
                     Nome do cliente <span class="text-destructive">*</span>
@@ -192,7 +192,7 @@
                     maxlength="120"
                     placeholder="Obrigatório para saldo a receber"
                     data-testid="pay-customer-name"
-                    class="mt-1 h-11 w-full rounded-[10px] border border-input bg-card px-3 text-sm font-semibold focus:border-accent-line focus:outline-none"
+                    class="mt-1 h-11 w-full rounded-[6px] border border-input bg-card px-3 text-sm font-semibold focus:border-accent-line focus:outline-none"
                 >
             </div>
 
@@ -204,7 +204,7 @@
                         :value="receivableCount"
                         @change="setReceivableCount($event.target.value)"
                         data-testid="receivable-count"
-                        class="mt-1 h-11 w-full rounded-[10px] border border-input bg-card px-2.5 font-mono text-sm font-bold focus:border-accent-line focus:outline-none"
+                        class="mt-1 h-11 w-full rounded-[6px] border border-input bg-card px-2.5 font-mono text-sm font-bold focus:border-accent-line focus:outline-none"
                     >
                         @for($n = 1; $n <= 12; $n++)
                             <option value="{{ $n }}">{{ $n }}x</option>
@@ -219,7 +219,7 @@
                         :value="receivableFirstDue"
                         @change="setReceivableFirstDue($event.target.value)"
                         data-testid="receivable-due-date"
-                        class="mt-1 h-11 w-full rounded-[10px] border border-input bg-card px-2.5 font-mono text-sm font-bold focus:border-accent-line focus:outline-none"
+                        class="mt-1 h-11 w-full rounded-[6px] border border-input bg-card px-2.5 font-mono text-sm font-bold focus:border-accent-line focus:outline-none"
                     >
                 </div>
             </div>
@@ -248,7 +248,7 @@
         style="display:none"
         role="alert"
         data-testid="pay-error"
-        class="mt-3 rounded-[10px] border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-bold text-destructive"
+        class="mt-3 rounded-[6px] border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-bold text-destructive"
         x-text="errorMsg"
     ></div>
 
@@ -259,7 +259,7 @@
         @click="finalizeSale()"
         :disabled="!canConfirmSale"
         data-testid="pay-confirm"
-        class="mt-3 h-14 w-full rounded-[12px] bg-primary text-base font-extrabold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--color-border)]"
+        class="mt-3 h-14 w-full rounded-[6px] bg-primary text-base font-extrabold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--color-border)]"
         x-text="submitting ? 'Finalizando...' : (remainingCents === 0 ? 'Confirmar venda · ' + window.formatBrl(totalCents) : (allowPartial ? (paidCents === 0 ? 'Confirmar fiado · ' + window.formatBrl(remainingCents) : 'Confirmar parcial · recebe ' + window.formatBrl(paidCents)) : 'Faltam ' + window.formatBrl(remainingCents) + ' para fechar a venda'))"
     ></button>
 </section>

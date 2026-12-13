@@ -18,8 +18,8 @@
     </p>
 
     <div class="flex justify-center">
-        <section class="receipt w-full max-w-[480px] rounded-[16px] border border-border bg-card px-5 pb-7 pt-7 font-mono shadow-soft sm:px-8 sm:pt-8" aria-label="Comprovante de baixa de parcela" data-testid="installment-receipt">
-            <h1 class="text-center font-sans text-[19px] font-extrabold tracking-tight">{{ $installment->store->name }}</h1>
+        <section class="receipt w-full max-w-[480px] rounded-[6px] border border-border bg-card px-5 pb-7 pt-7 font-mono shadow-soft sm:px-8 sm:pt-8" aria-label="Comprovante de baixa de parcela" data-testid="installment-receipt">
+            <h1 class="text-center font-sans text-[18px] font-extrabold tracking-tight">{{ $installment->store->name }}</h1>
             <p class="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
                 @if($installment->store->document){{ $installment->store->document }}<br>@endif
                 {{ $installment->store->city }} · Comprovante de parcela — não é documento fiscal
@@ -68,10 +68,10 @@
     </div>
 
     <div class="no-print mx-auto mt-6 flex max-w-[560px] flex-wrap items-center justify-center gap-2">
-        <a href="{{ route('receivables.receipt.thermal', ['installment' => $installment, 'w' => 80]) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Térmico 80 mm</a>
-        <a href="{{ route('receivables.receipt.thermal', ['installment' => $installment, 'w' => 58]) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">58 mm</a>
-        <a href="{{ route('receivables.receipt.pdf', $installment) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">PDF A4</a>
-        <button type="button" onclick="window.print()" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Imprimir</button>
+        <a href="{{ route('receivables.receipt.thermal', ['installment' => $installment, 'w' => 80]) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Térmico 80 mm</a>
+        <a href="{{ route('receivables.receipt.thermal', ['installment' => $installment, 'w' => 58]) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">58 mm</a>
+        <a href="{{ route('receivables.receipt.pdf', $installment) }}" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">PDF A4</a>
+        <button type="button" onclick="window.print()" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Imprimir</button>
     </div>
 </div>
 @endsection

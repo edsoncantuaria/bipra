@@ -12,7 +12,7 @@
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- Dados da loja --}}
         @if($canManageStore)
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
             <h2 class="text-base font-bold tracking-tight">Dados da loja e regras do caixa</h2>
             <form method="POST" action="{{ route('settings.store') }}" class="mt-4 space-y-3">
                 @csrf
@@ -66,7 +66,7 @@
         @endif
 
         {{-- Equipe e PINs --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft space-y-4">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft space-y-4">
             <h2 class="text-base font-bold tracking-tight">Operadores e PINs</h2>
             <ul class="divide-y divide-border text-xs">
                 @foreach($team as $member)
@@ -111,7 +111,7 @@
 
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- TOTP (2FA) --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft space-y-3">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft space-y-3">
             <h2 class="text-base font-bold tracking-tight">Segurança: verificação em duas etapas (TOTP)</h2>
             @if($user->totp_enabled_at)
                 <p class="text-xs text-success font-semibold">Ativada em {{ $user->totp_enabled_at->timezone(config('pos.timezone'))->format('d/m/Y H:i') }}.</p>
@@ -137,7 +137,7 @@
 
         {{-- Portabilidade, Backup e Exclusão --}}
         @if($canManageStore)
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft space-y-4">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft space-y-4">
             <h2 class="text-base font-bold tracking-tight">Seus dados: exportar, backup e exclusão</h2>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('settings.export') }}" class="inline-flex h-11 items-center rounded-[8px] border border-input bg-background px-4 text-sm font-semibold hover:bg-muted">Exportar tudo (JSON)</a>
@@ -181,7 +181,7 @@
             return $parts ? implode(' · ', $parts) : '—';
         };
     @endphp
-    <section class="rounded-[16px] border border-border bg-card p-6 shadow-soft">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
         <h2 class="text-base font-bold tracking-tight">Histórico de ações sensíveis</h2>
         <div class="mt-3 overflow-x-auto">
             <table class="w-full text-left text-xs">

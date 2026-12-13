@@ -24,7 +24,7 @@
     class="fixed inset-0 z-[60] flex items-end justify-center bg-foreground/50 p-4 sm:items-center"
     @click.self="answer(false)"
 >
-    <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" class="w-full max-w-md rounded-[16px] border border-border bg-card p-6 shadow-float">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" class="w-full max-w-md rounded-[6px] border border-border bg-card p-6 shadow-float">
         <h2 id="confirm-title" class="text-lg font-bold tracking-tight" x-text="title"></h2>
         <p id="confirm-text" class="mt-2 text-sm leading-relaxed text-muted-foreground" x-show="text" x-text="text"></p>
         <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

@@ -3,7 +3,7 @@
     <div class="min-w-0">
         <div class="total-label text-[10px] max-[480px]:hidden">Total a pagar</div>
         <div class="total-wrap mt-0.5">
-            <div class="value text-[29px] tracking-tight whitespace-nowrap max-[480px]:text-2xl" x-effect="window.setLiveTotal($el, totalCents)"><small>R$</small>0,00</div>
+            <div class="value text-[22px] tracking-tight whitespace-nowrap max-[480px]:text-2xl" x-effect="window.setLiveTotal($el, totalCents)"><small>R$</small>0,00</div>
             <i class="fillet mt-0.5 !h-0.5" aria-hidden="true"></i>
         </div>
     </div>
@@ -12,7 +12,7 @@
         @click="openTender()"
         :disabled="cart.length === 0 || !registerOpen"
         data-testid="mobile-pay"
-        class="ml-auto inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[12px] bg-primary px-4 text-[15px] font-bold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground max-[480px]:h-12 max-[480px]:px-3 max-[480px]:text-[13.5px]"
+        class="ml-auto inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-primary px-4 text-[14px] font-bold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground max-[480px]:h-12 max-[480px]:px-3 max-[480px]:text-[13.5px]"
     >
         <span>Cobrar</span><span aria-hidden="true">·</span><span class="font-extrabold tabular-nums" x-text="window.formatBrl(totalCents)"></span>
     </button>

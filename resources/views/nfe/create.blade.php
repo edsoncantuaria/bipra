@@ -13,7 +13,7 @@
         <a href="{{ route('nfe.history') }}" class="inline-flex h-10 items-center rounded-[8px] border border-input bg-card px-4 text-sm font-semibold hover:bg-muted">Notas importadas</a>
     </div>
 
-    <section class="rounded-[12px] border border-border bg-card p-5 shadow-soft sm:p-6">
+    <section class="rounded-[6px] border border-border bg-card p-5 shadow-soft sm:p-6">
         <form method="POST" action="{{ route('nfe.preview') }}" enctype="multipart/form-data" class="space-y-5">
             @csrf
 
@@ -36,7 +36,7 @@
         </form>
     </section>
 
-    <section class="rounded-[12px] border border-border bg-muted/30 p-5 text-sm text-muted-foreground">
+    <section class="rounded-[6px] border border-border bg-muted/30 p-5 text-sm text-muted-foreground">
         <h2 class="font-semibold text-foreground">Como funciona</h2>
         <ol class="mt-2 list-decimal space-y-1 pl-5">
             <li>Você envia o XML da nota de compra.</li>

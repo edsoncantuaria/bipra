@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <div class="min-w-0 self-start overflow-hidden rounded-[12px] bg-rail text-rail-foreground shadow-soft">
+        <div class="min-w-0 self-start overflow-hidden rounded-[6px] bg-rail text-rail-foreground shadow-soft">
             <div class="flex items-center justify-between gap-3 border-b border-rail-border px-4 py-2.5 font-mono text-xs text-rail-muted">
                 <span>POST /api/v1/sales</span><span>application/json</span>
             </div>

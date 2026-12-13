@@ -11,7 +11,7 @@
 
     <div class="grid gap-5 lg:grid-cols-3">
         {{-- Passo 1 --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
             <div class="flex items-center justify-between">
                 <span class="rounded-[8px] bg-primary/12 px-3 py-1 text-xs font-bold text-primary-text">Passo 1</span>
                 <span class="text-xs font-bold text-success">{{ $store->city ? 'Pronto' : 'Pendente' }}</span>
@@ -39,7 +39,7 @@
         </section>
 
         {{-- Passo 2 --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
             <div class="flex items-center justify-between">
                 <span class="rounded-[8px] bg-primary/12 px-3 py-1 text-xs font-bold text-primary-text">Passo 2</span>
                 <span class="text-xs font-bold {{ $productsCount > 0 ? 'text-success' : 'text-warning' }}">{{ $productsCount }} cadastrado(s)</span>
@@ -68,7 +68,7 @@
         </section>
 
         {{-- Passo 3 --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
             <div class="flex items-center justify-between">
                 <span class="rounded-[8px] bg-primary/12 px-3 py-1 text-xs font-bold text-primary-text">Passo 3</span>
                 <span class="text-xs font-bold {{ $activeRegister ? 'text-success' : 'text-muted-foreground' }}">{{ $activeRegister ? 'Aberto' : 'Abrir agora' }}</span>

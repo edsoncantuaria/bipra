@@ -8,10 +8,10 @@
                 type="button"
                 @click="addProduct(product)"
                 :disabled="product.track_stock && product.stock_qty <= 0"
-                class="flex min-h-[92px] flex-col items-start gap-1.5 rounded-[12px] border border-border bg-card p-4 text-left shadow-soft transition hover:border-accent-line hover:bg-accent active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-55 max-lg:min-h-[84px] max-lg:p-3"
+                class="flex min-h-[92px] flex-col items-start gap-1.5 rounded-[6px] border border-border bg-card p-4 text-left shadow-soft transition hover:border-accent-line hover:bg-accent active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-55 max-lg:min-h-[84px] max-lg:p-3"
             >
                 <strong class="text-sm font-bold leading-snug" x-text="product.display_name"></strong>
-                <span class="mt-auto text-[17px] font-extrabold tabular-nums tracking-tight" x-text="window.formatBrl(product.price_cents)"></span>
+                <span class="mt-auto text-[16px] font-extrabold tabular-nums tracking-tight" x-text="window.formatBrl(product.price_cents)"></span>
             </button>
         </template>
     </div>

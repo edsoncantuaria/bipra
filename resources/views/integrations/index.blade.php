@@ -16,25 +16,25 @@
     </div>
 
     @if(session('new_api_token'))
-        <div class="rounded-[16px] border border-success/40 bg-success/10 p-4 text-xs">
+        <div class="rounded-[6px] border border-success/40 bg-success/10 p-4 text-xs">
             <div class="font-bold text-success-text">Copie seu novo token agora (não será exibido novamente):</div>
             <code class="mt-2 block break-all rounded-[8px] bg-card p-2.5 font-bold text-foreground">{{ session('new_api_token') }}</code>
         </div>
     @endif
 
     @if(session('new_webhook_secret'))
-        <div class="rounded-[16px] border border-info/40 bg-info/10 p-4 text-xs">
+        <div class="rounded-[6px] border border-info/40 bg-info/10 p-4 text-xs">
             <div class="font-bold text-foreground">Segredo HMAC-SHA256 do webhook (cabeçalho X-POS-Signature):</div>
             <code class="mt-2 block break-all rounded-[8px] bg-card p-2.5 font-bold text-foreground">{{ session('new_webhook_secret') }}</code>
         </div>
     @endif
 
     {{-- Drivers ativos --}}
-    <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
         <h2 class="text-sm font-bold">Arquitetura de drivers ativos</h2>
         <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             @foreach($drivers as $kind => $name)
-                <div class="rounded-[12px] bg-background p-3">
+                <div class="rounded-[6px] bg-background p-3">
                     <div class="text-[11px] font-bold text-muted-foreground">{{ $kind }}</div>
                     <div class="mt-0.5 text-sm font-semibold">{{ ['escpos' => 'Térmica ESC/POS', 'pix_static' => 'Pix BR Code estático', 'whatsapp_link' => 'Link de WhatsApp', 'browser' => 'Impressão do navegador'][$name] ?? (str_starts_with((string) $name, 'none') ? 'Não configurado' : $name) }}</div>
                 </div>
@@ -44,7 +44,7 @@
 
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- Tokens de API --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft space-y-4">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft space-y-4">
             <h2 class="text-base font-bold tracking-tight">Tokens de API por escopo</h2>
             <form method="POST" action="{{ route('integrations.tokens.create') }}" class="space-y-3">
                 @csrf
@@ -93,7 +93,7 @@
         </section>
 
         {{-- Webhooks assinados --}}
-        <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft space-y-4">
+        <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft space-y-4">
             <h2 class="text-base font-bold tracking-tight">Webhooks assinados (HMAC-SHA256)</h2>
             <form method="POST" action="{{ route('integrations.webhooks.create') }}" class="space-y-3">
                 @csrf
@@ -142,7 +142,7 @@
     </div>
 
     {{-- Log de entregas de webhook --}}
-    <section class="rounded-[12px] border border-border bg-card p-6 shadow-soft">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft">
         <h2 class="text-base font-bold tracking-tight">Log de entregas de webhook</h2>
         @if($deliveries->isEmpty())
             <p class="mt-2 text-xs text-muted-foreground">Nenhuma entrega registrada ainda. Assim que ocorrer uma venda, fechamento ou estoque baixo, os disparos aparecem aqui.</p>

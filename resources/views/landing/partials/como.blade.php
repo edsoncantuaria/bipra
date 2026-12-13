@@ -3,7 +3,7 @@
     <h2 id="h-como" class="text-2xl font-extrabold tracking-tight">{{ __('landing.como.title') }}</h2>
     <ul class="mt-4 list-none p-0">
         @foreach(__('landing.como.lines') as $line)
-            <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border py-3 text-[15px] last:border-b-0">
+            <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border py-3 text-[14px] last:border-b-0">
                 <strong class="min-w-[76px] font-extrabold">{{ $line['key'] }}</strong>
                 <span class="min-w-[200px] flex-1 text-muted-foreground">{{ $line['text'] }}</span>
                 @if($line['key'] === 'Cobra')

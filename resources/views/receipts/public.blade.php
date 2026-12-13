@@ -4,7 +4,7 @@
 
 @section('content')
 <main class="mx-auto max-w-md px-4 py-8">
-    <section class="rounded-[16px] border border-border bg-card p-6 shadow-sm">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-sm">
         <div class="flex items-center justify-between border-b border-border pb-4">
             <div class="flex items-center gap-3">
                 <img src="/brand/mark-light.svg" alt="Bipra" class="h-9 w-9 dark:hidden">
@@ -14,7 +14,7 @@
                     <div class="text-xs text-muted-foreground">{{ $sale->store->city }}</div>
                 </div>
             </div>
-            <span class="rounded-[32px] bg-primary/12 px-3 py-1 text-xs font-bold text-primary-text">{{ $sale->formattedCode() }}</span>
+            <span class="rounded-[6px] bg-primary/12 px-3 py-1 text-xs font-bold text-primary-text">{{ $sale->formattedCode() }}</span>
         </div>
 
         <div class="mt-4 text-xs text-muted-foreground">
@@ -60,7 +60,7 @@
             @endif
         </div>
 
-        <div class="mt-5 rounded-[12px] bg-muted px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">
+        <div class="mt-5 rounded-[6px] bg-muted px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">
             Comprovante interno de venda — não é documento fiscal.
         </div>
     </section>

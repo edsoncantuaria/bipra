@@ -12,11 +12,11 @@
         </a>
         <div class="flex gap-2">
             <a href="{{ route('api.v1.openapi') }}" class="inline-flex h-10 items-center rounded-[6px] border border-input bg-card px-4 text-xs font-bold">Baixar openapi.json</a>
-            <a href="{{ route('login') }}" class="inline-flex h-10 items-center rounded-[32px] bg-primary px-5 text-xs font-bold text-primary-foreground">Abrir painel</a>
+            <a href="{{ route('login') }}" class="inline-flex h-10 items-center rounded-[6px] bg-primary px-5 text-xs font-bold text-primary-foreground">Abrir painel</a>
         </div>
     </div>
 
-    <section class="rounded-[16px] border border-border bg-card p-6 shadow-sm space-y-4">
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-sm space-y-4">
         <h1 class="text-2xl font-bold tracking-tight">Plugável em tudo via REST e Webhooks</h1>
         <p class="text-sm text-muted-foreground">
             Todos os valores monetários trafegam em <strong>centavos inteiros (BRL)</strong>. Autentique com <code>Authorization: Bearer pos_live_...</code> e use <code>Idempotency-Key</code> ao criar vendas para evitar duplicatas.
@@ -33,7 +33,7 @@
                 ['GET / POST', '/api/v1/webhooks', 'Gerencia webhooks assinados'],
                 ['GET', '/api/v1/openapi.json', 'Especificação OpenAPI 3.1'],
             ] as [$verb, $path, $desc])
-                <div class="rounded-[12px] border border-border bg-background p-3.5 text-xs">
+                <div class="rounded-[6px] border border-border bg-background p-3.5 text-xs">
                     <span class="rounded-[6px] bg-primary/12 px-2 py-0.5 font-bold text-primary-text">{{ $verb }}</span>
                     <code class="ml-2 font-bold">{{ $path }}</code>
                     <div class="mt-1.5 text-muted-foreground">{{ $desc }}</div>
@@ -41,7 +41,7 @@
             @endforeach
         </div>
 
-        <div class="rounded-[16px] bg-background p-4 text-xs">
+        <div class="rounded-[6px] bg-background p-4 text-xs">
             <div class="font-bold">Verificação de assinatura HMAC nos Webhooks</div>
             <pre class="mt-2 overflow-x-auto text-[11px] text-muted-foreground">X-POS-Event: sale.created
 X-POS-Delivery: &lt;uuid&gt;

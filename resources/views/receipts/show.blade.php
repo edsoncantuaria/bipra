@@ -33,10 +33,10 @@
 
     {{-- Cupom na primeira vista (imprime SÓ ele) --}}
     <div class="flex justify-center">
-        <section class="receipt w-full max-w-[480px] rounded-[16px] border border-border bg-card px-5 pb-7 pt-7 font-mono shadow-soft sm:px-8 sm:pt-8" aria-label="Cupom da venda" data-testid="receipt">
+        <section class="receipt w-full max-w-[480px] rounded-[6px] border border-border bg-card px-5 pb-7 pt-7 font-mono shadow-soft sm:px-8 sm:pt-8" aria-label="Cupom da venda" data-testid="receipt">
             <template x-if="current">
                 <div>
-                    <h2 class="text-center font-sans text-[19px] font-extrabold tracking-tight">{{ $sale->store->name }}</h2>
+                    <h2 class="text-center font-sans text-[18px] font-extrabold tracking-tight">{{ $sale->store->name }}</h2>
                     <p class="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
                         @if($sale->store->document) {{ $sale->store->document }}<br> @endif
                         {{ $sale->store->city }} · Recibo interno — não é documento fiscal
@@ -149,13 +149,13 @@
                     <p class="mt-3.5 text-center text-xs text-muted-foreground">{{ $sale->store->receipt_footer ?? '' }}<br><span x-text="current.code"></span> · <span x-text="current.sold_at"></span></p>
 
                     <template x-if="current.is_written_off">
-                        <div class="no-print mt-4 rounded-[10px] border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive" data-testid="write-off-note">
+                        <div class="no-print mt-4 rounded-[6px] border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive" data-testid="write-off-note">
                             <strong>Encerrada por perda</strong> por <span x-text="current.written_off_by || '-'"></span>: <span x-text="current.write_off_reason"></span>
                         </div>
                     </template>
 
                     <template x-if="current.is_cancelled">
-                        <div class="mt-4 rounded-[10px] border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+                        <div class="mt-4 rounded-[6px] border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                             <strong>Cancelada</strong> por <span x-text="current.cancelled_by || '-'"></span>: <span x-text="current.cancel_reason"></span>
                         </div>
                     </template>
@@ -168,45 +168,45 @@
     <div class="no-print mx-auto mt-6 flex max-w-[560px] flex-wrap items-center justify-center gap-2">
         <template x-if="current">
             <div class="contents">
-                <a :href="current.thermal_80_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Térmico 80 mm</a>
-                <a :href="current.thermal_58_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">58 mm</a>
-                <a :href="current.pdf_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">PDF A4</a>
-                <a href="{{ $whatsAppUrl }}" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold text-success hover:bg-muted">WhatsApp</a>
-                <button type="button" onclick="window.print()" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted" data-testid="reprint-note-btn">Imprimir cupom</button>
+                <a :href="current.thermal_80_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Térmico 80 mm</a>
+                <a :href="current.thermal_58_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">58 mm</a>
+                <a :href="current.pdf_url" target="_blank" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">PDF A4</a>
+                <a href="{{ $whatsAppUrl }}" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold text-success hover:bg-muted">WhatsApp</a>
+                <button type="button" onclick="window.print()" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted" data-testid="reprint-note-btn">Imprimir cupom</button>
             </div>
         </template>
 
         {{-- Reimprimir diz "2ª via" e conta por venda (registro na auditoria) --}}
         <form method="POST" :action="current?.reprint_url" class="contents">
             @csrf
-            <button type="submit" class="inline-flex min-h-12 items-center rounded-[12px] border border-input bg-background px-3.5 text-[13.5px] font-bold hover:bg-muted" data-testid="reprint-btn">Reimprimir · 2ª via</button>
+            <button type="submit" class="inline-flex min-h-12 items-center rounded-[6px] border border-input bg-background px-3.5 text-[13.5px] font-bold hover:bg-muted" data-testid="reprint-btn">Reimprimir · 2ª via</button>
         </form>
 
         <p class="w-full text-center text-[12.5px] text-muted-foreground" data-testid="reprint-note" x-text="current ? (current.reprint_count === 0 ? 'Ainda não reimpresso.' : 'Reimpresso ' + current.reprint_count + '× nesta venda. Cada reimpressão fica registrada na auditoria.') : ''"></p>
 
         <div class="w-full">
             <label for="public_link" class="sr-only">Link público do cliente (sem login)</label>
-            <input id="public_link" readonly value="{{ $publicUrl }}" class="h-11 w-full rounded-[10px] border border-input bg-background px-2.5 text-center text-sm">
+            <input id="public_link" readonly value="{{ $publicUrl }}" class="h-11 w-full rounded-[6px] border border-input bg-background px-2.5 text-center text-sm">
         </div>
     </div>
 
     @if($canCancel)
-    <section class="no-print mx-auto mt-6 max-w-[560px] rounded-[16px] border border-destructive/30 bg-card p-5 shadow-soft">
+    <section class="no-print mx-auto mt-6 max-w-[560px] rounded-[6px] border border-destructive/30 bg-card p-5 shadow-soft">
         <h2 class="text-sm font-extrabold text-destructive-text">Cancelar venda</h2>
         <p class="mt-1 text-xs text-muted-foreground">Os itens voltam automaticamente para o estoque e o caixa é atualizado. O cancelamento fica registrado na auditoria e não pode ser desfeito.</p>
         <form method="POST" :action="current?.cancel_url" class="mt-3 space-y-3" data-confirm="Cancelar esta venda?" data-confirm-text="O estoque volta e o valor sai do caixa. O cancelamento fica registrado na auditoria e não pode ser desfeito." data-confirm-label="Cancelar venda" data-confirm-tone="danger">
             @csrf
             <div>
                 <label for="cancel_reason" class="block text-sm font-bold">Motivo obrigatório</label>
-                <input id="cancel_reason" name="cancel_reason" required placeholder="Ex.: Cliente desistiu / item duplicado" class="mt-1 h-11 w-full rounded-[10px] border border-input bg-background px-3 text-sm">
+                <input id="cancel_reason" name="cancel_reason" required placeholder="Ex.: Cliente desistiu / item duplicado" class="mt-1 h-11 w-full rounded-[6px] border border-input bg-background px-3 text-sm">
             </div>
-            <button type="submit" class="h-11 w-full rounded-[12px] bg-destructive text-sm font-extrabold text-white hover:brightness-95">
+            <button type="submit" class="h-11 w-full rounded-[6px] bg-destructive text-sm font-extrabold text-white hover:brightness-95">
                 Cancelar venda e estornar estoque
             </button>
         </form>
     </section>
     @elseif($hasPaidInstallment && ! $sale->isCancelled())
-    <section class="no-print mx-auto mt-6 max-w-[560px] rounded-[16px] border border-border bg-card p-4 text-xs text-muted-foreground shadow-soft">
+    <section class="no-print mx-auto mt-6 max-w-[560px] rounded-[6px] border border-border bg-card p-4 text-xs text-muted-foreground shadow-soft">
         <strong class="text-foreground">Cancelamento bloqueado:</strong> esta venda já possui parcela baixada. Para devolução ao cliente sem corromper o caixa, registre uma sangria no turno atual com justificativa e ajuste a entrada no estoque. Saldo que não será recebido pode ser baixado como perda em A receber.
     </section>
     @endif

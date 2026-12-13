@@ -34,10 +34,10 @@
 >
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h1 class="text-[27px] font-extrabold tracking-tight">A receber</h1>
+            <h1 class="text-[20px] font-extrabold tracking-tight">A receber</h1>
             <p class="mt-1 text-sm text-muted-foreground">Restos de vendas parciais e fiado. Cada baixa entra no caixa do turno aberto.</p>
         </div>
-        <div class="flex flex-wrap items-baseline gap-5 rounded-[16px] border border-border bg-card px-5 py-3.5 shadow-soft">
+        <div class="flex flex-wrap items-baseline gap-5 rounded-[6px] border border-border bg-card px-5 py-3.5 shadow-soft">
             <div>
                 <div class="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">Em aberto</div>
                 <div class="mt-0.5 font-mono text-2xl font-extrabold tabular-nums" data-testid="receivables-open-total">{{ Money::format($openCents) }}</div>
@@ -54,7 +54,7 @@
     </div>
 
     @if(! $activeRegister)
-        <div class="rounded-[14px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-semibold text-warning-text">
+        <div class="rounded-[6px] border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-semibold text-warning-text">
             Caixa fechado. <a href="{{ route('cash.index') }}" class="underline">Abra o caixa</a> antes de dar baixa em parcelas.
         </div>
     @endif
@@ -76,13 +76,13 @@
                 value="{{ $search }}"
                 placeholder="Buscar cliente ou recibo..."
                 aria-label="Buscar parcela por cliente ou recibo"
-                class="h-11 min-w-0 flex-1 rounded-[12px] border border-border bg-card px-3.5 text-sm sm:w-64"
+                class="h-11 min-w-0 flex-1 rounded-[6px] border border-border bg-card px-3.5 text-sm sm:w-64"
             >
-            <button type="submit" class="h-11 rounded-[12px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Buscar</button>
+            <button type="submit" class="h-11 rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Buscar</button>
         </form>
     </div>
 
-    <section class="overflow-hidden rounded-[16px] border border-border bg-card shadow-soft" data-testid="receivables-list">
+    <section class="overflow-hidden rounded-[6px] border border-border bg-card shadow-soft" data-testid="receivables-list">
         @if($installments->isEmpty())
             <div class="px-5 py-10 text-center">
                 <div class="text-base font-bold">Nenhuma parcela nesta lista</div>
@@ -135,7 +135,7 @@
                                             amount: @js(Money::format($sale->balance_cents)),
                                         }"
                                         data-testid="write-off-btn-{{ $inst->id }}"
-                                        class="inline-flex min-h-11 items-center rounded-[12px] px-2 text-sm font-bold text-muted-foreground hover:text-destructive"
+                                        class="inline-flex min-h-11 items-center rounded-[6px] px-2 text-sm font-bold text-muted-foreground hover:text-destructive"
                                     >Perda</button>
                                 @endif
                                 <button
@@ -150,13 +150,13 @@
                                         amount: @js(Money::format($inst->amount_cents)),
                                     })"
                                     data-testid="settle-btn-{{ $inst->id }}"
-                                    class="inline-flex min-h-11 items-center rounded-[12px] bg-primary px-4 text-sm font-extrabold text-primary-foreground transition hover:bg-primary-hover"
+                                    class="inline-flex min-h-11 items-center rounded-[6px] bg-primary px-4 text-sm font-extrabold text-primary-foreground transition hover:bg-primary-hover"
                                 >Dar baixa</button>
                             @elseif($inst->isPaid())
                                 <a
                                     href="{{ route('receivables.receipt.show', $inst) }}"
                                     data-testid="installment-receipt-link-{{ $inst->id }}"
-                                    class="inline-flex min-h-11 items-center rounded-[12px] border border-input bg-background px-3.5 text-sm font-bold hover:bg-muted"
+                                    class="inline-flex min-h-11 items-center rounded-[6px] border border-input bg-background px-3.5 text-sm font-bold hover:bg-muted"
                                 >Comprovante</a>
                             @endif
                         </div>
@@ -185,17 +185,17 @@
             aria-modal="true"
             aria-labelledby="settle-title"
             data-testid="settle-dialog"
-            class="w-full max-w-md rounded-[16px] border border-border bg-card p-6 shadow-float"
+            class="w-full max-w-md rounded-[6px] border border-border bg-card p-6 shadow-float"
         >
             <div class="flex items-center justify-between gap-2">
                 <h2 id="settle-title" class="text-lg font-extrabold tracking-tight">Receber parcela</h2>
-                <button type="button" @click="closeSettle()" class="rounded-[10px] px-2.5 py-1 text-sm font-bold text-muted-foreground hover:bg-muted">Fechar</button>
+                <button type="button" @click="closeSettle()" class="rounded-[6px] px-2.5 py-1 text-sm font-bold text-muted-foreground hover:bg-muted">Fechar</button>
             </div>
 
             <template x-if="settleItem">
                 <form method="POST" :action="settleItem.action" class="mt-4 space-y-4">
                     @csrf
-                    <div class="rounded-[12px] bg-background p-3.5 text-sm">
+                    <div class="rounded-[6px] bg-background p-3.5 text-sm">
                         <div class="font-bold" x-text="settleItem.customer + ' · ' + settleItem.code"></div>
                         <div class="mt-1 flex items-baseline justify-between">
                             <span class="text-xs text-muted-foreground" x-text="'Parcela ' + settleItem.label + ' · vence ' + settleItem.due"></span>
@@ -209,7 +209,7 @@
                             @foreach($settleMethods as $mKey => $mLabel)
                                 <label
                                     :class="method === '{{ $mKey }}' ? 'border-primary bg-accent text-primary-text' : 'border-border bg-card text-foreground hover:border-accent-line'"
-                                    class="flex min-h-12 cursor-pointer items-center justify-center rounded-[12px] border text-sm font-extrabold"
+                                    class="flex min-h-12 cursor-pointer items-center justify-center rounded-[6px] border text-sm font-extrabold"
                                 >
                                     <input type="radio" name="method" value="{{ $mKey }}" x-model="method" class="sr-only">
                                     {{ $mLabel }}
@@ -220,14 +220,14 @@
 
                     <div x-show="method === 'credit'" style="display:none">
                         <label for="settle_installments" class="block text-xs font-bold text-muted-foreground">Parcelas no cartão</label>
-                        <select id="settle_installments" name="installments" x-model="creditInstallments" class="mt-1 h-11 w-full rounded-[10px] border border-input bg-background px-3 font-mono text-sm font-bold">
+                        <select id="settle_installments" name="installments" x-model="creditInstallments" class="mt-1 h-11 w-full rounded-[6px] border border-input bg-background px-3 font-mono text-sm font-bold">
                             @for($n = 1; $n <= 12; $n++)
                                 <option value="{{ $n }}">{{ $n }}x</option>
                             @endfor
                         </select>
                     </div>
 
-                    <button type="submit" data-testid="confirm-settle" class="h-12 w-full rounded-[12px] bg-primary text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">
+                    <button type="submit" data-testid="confirm-settle" class="h-12 w-full rounded-[6px] bg-primary text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">
                         Confirmar recebimento
                     </button>
                 </form>

@@ -14,7 +14,7 @@
                 @if($key === 'cash') @input="syncBillsFromCounted()" @endif
                 inputmode="decimal"
                 aria-label="Valor contado em {{ $label }}"
-                class="h-11 w-32 rounded-[10px] border border-input bg-background px-3 text-right font-mono text-sm font-bold tabular-nums"
+                class="h-11 w-32 rounded-[6px] border border-input bg-background px-3 text-right font-mono text-sm font-bold tabular-nums"
             >
             <span class="min-w-[76px] text-right text-sm font-bold tabular-nums" :class="hide ? '' : diffClass(diff('{{ $key }}'))" x-text="hide ? '—' : fmt(diff('{{ $key }}'))"></span>
         </div>
