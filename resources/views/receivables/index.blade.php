@@ -36,6 +36,7 @@
         <div>
             <h1 class="text-[20px] font-extrabold tracking-tight">A receber</h1>
             <p class="mt-1 text-sm text-muted-foreground">Restos de vendas parciais e fiado. Cada baixa entra no caixa do turno aberto.</p>
+            <i class="fillet mt-2" style="width:48px" aria-hidden="true"></i>
         </div>
         <div class="flex flex-wrap items-baseline gap-5 rounded-[6px] border border-border bg-card px-5 py-3.5 shadow-soft">
             <div>

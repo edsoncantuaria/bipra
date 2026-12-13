@@ -72,7 +72,7 @@
     </section>
 
     {{-- Venda registrada: recibo + troco aparecem aqui depois de confirmar --}}
-    <div x-show="lastSale" x-transition class="rounded-[6px] border border-success bg-success/10 p-5" style="display:none" role="status" data-testid="sale-done">
+    <div x-show="lastSale" x-transition class="rounded-[6px] border border-success bg-success/10 p-5" style="display:none" role="status" data-testid="sale-done" x-data="{ saleMenu: false }">
         <strong class="block text-[15.5px] font-extrabold text-success-text">
             Venda registrada · Recibo <span x-text="lastSale?.code"></span>
         </strong>
@@ -86,8 +86,13 @@
         </span>
         <div class="mt-3.5 flex flex-wrap gap-2">
             <a :href="lastSale?.receipt_url" class="inline-flex h-11 items-center rounded-[6px] border border-border bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Ver recibo</a>
-            <a :href="lastSale?.thermal_url" target="_blank" class="inline-flex h-11 items-center rounded-[6px] border border-border bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">Imprimir 80 mm</a>
-            <a :href="lastSale?.pdf_url" target="_blank" class="inline-flex h-11 items-center rounded-[6px] border border-border bg-card px-3.5 text-[13.5px] font-bold hover:bg-muted">PDF</a>
+            <div class="relative">
+                <button type="button" @click="saleMenu = !saleMenu" :aria-expanded="saleMenu ? 'true' : 'false'" aria-label="Mais ações do recibo" data-testid="sale-menu" class="inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-card text-[13.5px] font-bold hover:bg-muted">…</button>
+                <div x-show="saleMenu" @click.outside="saleMenu = false" x-cloak style="display:none" class="absolute left-0 z-20 mt-1 min-w-44 overflow-hidden rounded-[6px] border border-border bg-card py-1 shadow-float">
+                    <a :href="lastSale?.thermal_url" target="_blank" class="block px-3.5 py-2.5 text-[13.5px] font-bold hover:bg-muted">Imprimir 80 mm</a>
+                    <a :href="lastSale?.pdf_url" target="_blank" class="block px-3.5 py-2.5 text-[13.5px] font-bold hover:bg-muted">PDF</a>
+                </div>
+            </div>
         </div>
     </div>
 
