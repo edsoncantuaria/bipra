@@ -109,7 +109,7 @@ class AuthController extends Controller
 
         $this->audit->log($user->store_id, $user, 'auth.registered', 'store', $user->store_id, [], $request->ip());
 
-        return redirect()->route('onboarding.index')->with('toast', 'Conta criada! Vamos deixar seu balcão pronto.');
+        return redirect()->route('onboarding.index')->with('toast', 'Conta criada! O balcão fica pronto em poucos passos.');
     }
 
     public function showForgot(): View
@@ -123,7 +123,7 @@ class AuthController extends Controller
         // Sem enumeração: a resposta é a mesma exista o e-mail ou não
         PasswordBroker::sendResetLink(['email' => strtolower(trim($data['email']))]);
 
-        return back()->with('toast', 'Se o e-mail estiver cadastrado, enviamos as instruções de recuperação.');
+        return back()->with('toast', 'Se o e-mail estiver cadastrado, as instruções de recuperação chegam por e-mail.');
     }
 
     public function showReset(Request $request, string $token): View
