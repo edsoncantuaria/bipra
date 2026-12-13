@@ -20,17 +20,17 @@ ${receipt(paper, line, total)}
 const makeWordmark = (bg, paper, line, total, textCol) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" fill="none">
   <rect width="64" height="64" rx="12" fill="${bg}"/>
 ${receipt(paper, line, total)}
-  <text x="80" y="43" fill="${textCol}" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.4">Bipra</text>
+  <text x="80" y="43" fill="${textCol}" font-family="Manrope, system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.4">Bipra</text>
 </svg>
 `;
 
 const files = {
-  'mark-light.svg': makeMark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309'),
-  'mark-dark.svg': makeMark('#E6E9ED', '#16191D', '#16191D', '#B45309'),
-  'mark-mono.svg': makeMark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309'),
-  'logo-light.svg': makeWordmark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309', '#1A1D21'),
-  'logo-dark.svg': makeWordmark('#E6E9ED', '#16191D', '#16191D', '#B45309', '#E6E9ED'),
-  'logo-mono.svg': makeWordmark('#1A1D21', '#FFFFFF', '#FFFFFF', '#B45309', '#1A1D21'),
+  'mark-light.svg': makeMark('#14110D', '#F3EDE2', '#F3EDE2', '#E8B653'),
+  'mark-dark.svg': makeMark('#221D17', '#F3EDE2', '#F3EDE2', '#E8B653'),
+  'mark-mono.svg': makeMark('#14110D', '#F3EDE2', '#F3EDE2', '#E8B653'),
+  'logo-light.svg': makeWordmark('#14110D', '#F3EDE2', '#F3EDE2', '#E8B653', '#14110D'),
+  'logo-dark.svg': makeWordmark('#221D17', '#F3EDE2', '#F3EDE2', '#E8B653', '#F3EDE2'),
+  'logo-mono.svg': makeWordmark('#14110D', '#F3EDE2', '#F3EDE2', '#E8B653', '#14110D'),
 };
 
 for (const [name, content] of Object.entries(files)) {

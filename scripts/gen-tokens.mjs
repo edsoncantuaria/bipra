@@ -47,6 +47,14 @@ const checks = [
   ['dark destructive/white', '#FFFFFF', tokens.color.dark.destructive, 4.5],
   ['dark destructive-text/card', tokens.color.dark['destructive-text'], tokens.color.dark.card, 4.5],
   ['dark primary-text/card', tokens.color.dark['primary-text'], tokens.color.dark.card, 4.5],
+  ['rail fg/bg', tokens.color.light['rail-foreground'], tokens.color.light.rail, 4.5],
+  ['rail muted/bg', tokens.color.light['rail-muted'], tokens.color.light.rail, 4.5],
+  ['counter ink/bg', tokens.color.light['counter-ink'], tokens.color.light.counter, 4.5],
+  ['counter muted/surface', tokens.color.light['counter-muted'], tokens.color.light['counter-surface'], 4.5],
+  ['counter amber key', tokens.color.light['counter-amber-ink'], tokens.color.light['counter-amber'], 4.5],
+  ['counter amber hi/bg', tokens.color.light['counter-amber-hi'], tokens.color.light.counter, 4.5],
+  ['tape ink/paper', tokens.color.light['tape-ink'], tokens.color.light['tape-paper'], 4.5],
+  ['tape muted/paper', tokens.color.light['tape-muted'], tokens.color.light['tape-paper'], 4.5],
 ];
 
 for (const [label, a, b, min] of checks) {
@@ -63,7 +71,7 @@ const cssLines = [
   ...Object.entries(tokens.color.light).map(([k, v]) => `  --color-${k}: ${v};`),
   ...Object.entries(tokens.radius).map(([k, v]) => `  --radius-${k}: ${v};`),
   ...Object.entries(tokens.shadow).map(([k, v]) => `  --shadow-${k}: ${v};`),
-  `  --font-sans: '${tokens.font.family}', system-ui, -apple-system, sans-serif;`,
+  `  --font-sans: ${tokens.font.variable ? `'${tokens.font.variable}', ` : ''}'${tokens.font.family}', system-ui, -apple-system, sans-serif;`,
   `  --font-mono: '${tokens.font.mono}', ui-monospace, SFMono-Regular, Menlo, monospace;`,
   '}',
   '',
