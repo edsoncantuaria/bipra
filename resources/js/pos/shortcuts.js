@@ -41,8 +41,7 @@ function handleCommandKey(terminal, event) {
     }
     if (event.key === 'F6') {
         event.preventDefault();
-        terminal.showDiscount = true;
-        terminal.$nextTick(() => terminal.$refs.discountField?.focus());
+        terminal.openDiscountModal();
         return true;
     }
     if (event.key === 'Escape') {

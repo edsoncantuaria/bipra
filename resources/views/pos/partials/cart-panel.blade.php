@@ -1,7 +1,7 @@
-{{-- Praça do total: número vivo com filete mel, sacola INLINE (colapsa quando
-     vazia), card de venda registrada e o botão Cobrar com o valor dentro --}}
+{{-- Praça do total: visor único com filete mel, sacola INLINE (colapsa quando
+     vazia) e card de venda registrada. No celular o visor vive na barra fixa. --}}
 <div class="flex flex-col gap-4">
-    <div class="rounded-[6px] border border-border bg-card p-[22px] pb-5 shadow-soft">
+    <div class="hidden rounded-[6px] border border-border bg-card p-[22px] pb-5 shadow-soft xl:block">
         <div class="flex items-baseline justify-between gap-2.5">
             <span class="total-label">Total a pagar</span>
             <span class="font-mono text-xs text-muted-foreground" x-text="itemCount > 0 ? itemCount + (itemCount === 1 ? ' item' : ' itens') : ''"></span>
@@ -45,15 +45,14 @@
         </ul>
 
         <div class="flex flex-wrap gap-2 pt-3" x-show="cart.length > 0" style="display:none">
-            <button type="button" @click="setQuickDiscount(5)" :aria-pressed="discountMode === 'pct' && discountInput === '5' ? 'true' : 'false'" :class="discountMode === 'pct' && discountInput === '5' ? 'bg-accent text-primary-text shadow-[inset_0_0_0_1.5px_var(--color-accent-line)]' : 'bg-muted hover:bg-secondary'" class="h-11 rounded-[6px] px-3.5 text-[13px] font-bold">Desconto 5%</button>
-            <button type="button" @click="setQuickDiscount(10)" :aria-pressed="discountMode === 'pct' && discountInput === '10' ? 'true' : 'false'" :class="discountMode === 'pct' && discountInput === '10' ? 'bg-accent text-primary-text shadow-[inset_0_0_0_1.5px_var(--color-accent-line)]' : 'bg-muted hover:bg-secondary'" class="h-11 rounded-[6px] px-3.5 text-[13px] font-bold">Desconto 10%</button>
-            <button type="button" @click="showDiscount = !showDiscount; if (showDiscount) $nextTick(() => $refs.discountField?.focus())" :class="discountInput !== '' && discountMode === 'brl' ? 'bg-accent text-primary-text' : 'bg-muted hover:bg-secondary'" class="h-11 rounded-[6px] px-3.5 text-[13px] font-bold">Outro valor</button>
+            <button
+                type="button"
+                @click="openDiscountModal()"
+                data-testid="open-discount"
+                :class="discountCents > 0 ? 'bg-accent text-primary-text shadow-[inset_0_0_0_1.5px_var(--color-accent-line)]' : 'bg-muted hover:bg-secondary'"
+                class="h-11 rounded-[6px] px-3.5 text-[13px] font-bold"
+            ><span x-text="discountCents > 0 ? 'Desconto · − ' + window.formatBrl(discountCents) : 'Desconto'"></span></button>
             <button type="button" @click="showCustomer = !showCustomer" :class="customerName ? 'bg-accent text-primary-text' : 'bg-muted hover:bg-secondary'" class="h-11 rounded-[6px] px-3.5 text-[13px] font-bold">Cliente</button>
-        </div>
-
-        <div x-show="showDiscount" class="mt-2.5 flex gap-1.5" style="display:none">
-            <input x-ref="discountField" x-model="discountInput" @keydown.enter.prevent="showDiscount = false" aria-label="Valor do desconto" placeholder="Desconto (ex.: 5,00)" class="h-11 flex-1 rounded-[6px] border border-input bg-background px-3 text-sm font-bold tabular-nums">
-            <button type="button" @click="discountMode = discountMode === 'brl' ? 'pct' : 'brl'" class="h-11 w-12 rounded-[6px] border border-input bg-muted text-sm font-extrabold" x-text="discountMode === 'brl' ? 'R$' : '%'"></button>
         </div>
 
         <div x-show="showCustomer" class="mt-2.5" style="display:none">
@@ -99,7 +98,7 @@
         data-testid="open-pay"
         class="hidden h-16 w-full items-center justify-center gap-2 rounded-[6px] bg-primary text-lg font-bold tracking-tight text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--color-border)] xl:flex"
     >
-        <span>Cobrar</span><span aria-hidden="true">·</span><span class="font-extrabold tabular-nums" x-text="window.formatBrl(totalCents)"></span>
+        <span>Cobrar venda</span>
         <kbd class="rounded-[6px] bg-black/20 px-1.5 py-0.5 font-mono text-[11px] font-bold">F4</kbd>
     </button>
 </div>

@@ -32,6 +32,7 @@
     </aside>
 
     @include('pos.partials.mobile-bar')
+    @include('pos.partials.discount-modal')
     @include('pos.partials.pay-sheet')
     @include('pos.partials.pix-modal')
     @include('pos.partials.camera-modal')

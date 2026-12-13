@@ -183,9 +183,31 @@ test('fluxos do seed: busca ao vivo, favoritos, teclado com troco, estoque inlin
     await page.getByLabel('Catálogo de produtos').locator('button:has-text("Brigadeiro artesanal")').click();
     await expect(page.getByTestId('app-toast')).toContainText('Brigadeiro artesanal (Unidade) adicionado');
 
-    // Sacola inline: desconto rápido 10%
-    await bag.locator('button:has-text("Desconto 10%")').click();
-    await expect(bag).toContainText('Desconto');
+    // Desconto em modal: subtotal 6,50 + 4,50 = 11,00; atalho 10% com preview e aplicar
+    await bag.locator('[data-testid="open-discount"]').click();
+    const discountModal = page.getByTestId('discount-modal');
+    await expect(discountModal).toBeVisible();
+    await expect(discountModal).toContainText('Subtotal da sacola');
+    await discountModal.locator('button:has-text("10%")').click();
+    await expect(discountModal.getByTestId('discount-preview-total')).toContainText('9,90');
+    await discountModal.getByTestId('discount-apply').click();
+    await expect(discountModal).toBeHidden();
+    await expect(bag).toContainText('Desconto · − R$ 1,10');
+
+    // Reabre com o desconto aplicado como rascunho; troca para R$, digita valor e aplica
+    await bag.locator('[data-testid="open-discount"]').click();
+    await expect(discountModal.getByTestId('discount-input')).toHaveValue('10');
+    await discountModal.getByTestId('discount-mode-toggle').click();
+    await discountModal.getByTestId('discount-input').fill('2,00');
+    await expect(discountModal.getByTestId('discount-preview-total')).toContainText('9,00');
+    await discountModal.getByTestId('discount-apply').click();
+    await expect(bag).toContainText('Desconto · − R$ 2,00');
+
+    // Remover o desconto pelo próprio modal
+    await bag.locator('[data-testid="open-discount"]').click();
+    await discountModal.getByTestId('discount-remove').click();
+    await expect(discountModal).toBeHidden();
+    await expect(bag.locator('[data-testid="open-discount"]')).toContainText('Desconto');
 
     // Limpa a sacola para a sequência do teclado
     await bag.locator('button:has-text("Limpar")').click();
