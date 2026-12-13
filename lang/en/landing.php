@@ -11,7 +11,7 @@ return [
         'nav_label' => 'Page sections',
         'rail_title' => 'Daily tape',
         'login' => 'Sign in',
-        'register' => 'Create my store',
+        'register' => 'Create store',
         'register_short' => 'Create store',
         'theme' => 'Toggle light and dark theme',
         'lang_label' => 'PT, versão em português',

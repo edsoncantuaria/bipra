@@ -67,7 +67,7 @@ Sem cartão. Seus dados ficam exportáveis em CSV e JSON, e você apaga a conta 
     </div>
 
     <button type="submit" class="h-12 w-full rounded-[8px] bg-primary text-base font-semibold text-primary-foreground transition hover:brightness-95">
-        Criar conta e abrir meu balcão
+        Criar conta e abrir o balcão
     </button>
 </form>
 

@@ -11,7 +11,7 @@ return [
         'nav_label' => 'Seções da página',
         'rail_title' => 'Fita do dia',
         'login' => 'Entrar',
-        'register' => 'Criar minha loja',
+        'register' => 'Criar loja',
         'register_short' => 'Criar loja',
         'theme' => 'Alternar tema claro e escuro',
         'lang_label' => 'EN, English version',

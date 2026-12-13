@@ -38,7 +38,7 @@ Seu caixa abre aqui. Venda, confira a gaveta e feche o dia sem diferença.
     <div>
         <div class="flex items-center justify-between">
             <label for="password" class="block text-sm font-semibold">Senha</label>
-            <a href="{{ route('password.request') }}" class="text-sm font-semibold text-primary-text hover:underline">Esqueci a senha</a>
+            <a href="{{ route('password.request') }}" class="text-sm font-semibold text-primary-text hover:underline">Recuperar senha</a>
         </div>
         <input id="password" name="password" type="password" required autocomplete="current-password" class="mt-1.5 h-12 w-full rounded-[8px] border border-input bg-card px-3.5 text-base">
     </div>
@@ -61,6 +61,6 @@ Seu caixa abre aqui. Venda, confira a gaveta e feche o dia sem diferença.
 </form>
 
 <p class="mt-8 text-sm text-muted-foreground">
-    Ainda não tem loja? <a href="{{ route('register') }}" class="font-semibold text-primary-text hover:underline">Criar minha loja</a>
+    Ainda não tem loja? <a href="{{ route('register') }}" class="font-semibold text-primary-text hover:underline">Criar loja</a>
 </p>
 @endsection
