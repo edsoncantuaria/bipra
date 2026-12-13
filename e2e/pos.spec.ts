@@ -65,9 +65,10 @@ test('jornada completa: cadastro, onboarding, venda mista com troco, recibo, san
     await expect(page.getByTestId('pos-bag')).toContainText('Café Especial');
     await expect(search).toHaveValue('');
 
-    // Favorito adiciona com toast discreto
+    // Favorito adiciona com toast único no canto
     await page.getByLabel('Catálogo de produtos').locator('button:has-text("Café Especial")').click();
-    await expect(page.locator('.toast').last()).toContainText('Café Especial adicionado · R$ 12,00');
+    await expect(page.getByTestId('app-toast')).toContainText('Café Especial adicionado · R$ 12,00');
+    await expect(page.locator('.toast')).toHaveCount(1);
     const bag = page.getByTestId('pos-bag');
     await expect(bag).toContainText('R$ 24,00');
     await checkAxe(page, 'pdv-desktop');
@@ -109,6 +110,10 @@ test('jornada completa: cadastro, onboarding, venda mista com troco, recibo, san
     await expect(sheet).toBeHidden();
     await expect(page.getByTestId('sale-done')).toContainText('Recibo R-000001');
     await expect(page.getByTestId('sale-done')).toContainText('Troco de R$ 24,00');
+    // Toast único acionável: próximo passo (recibo) clicável no próprio aviso
+    await expect(page.getByTestId('app-toast')).toContainText('Venda R-000001 concluída');
+    await expect(page.getByTestId('app-toast').getByRole('link', { name: 'Ver recibo' })).toBeVisible();
+    await expect(page.locator('.toast')).toHaveCount(1);
     await expect(bag).toContainText('Sacola vazia');
     await expect(page.locator('[data-testid="cart-total"]')).toContainText('0,00');
 
@@ -174,9 +179,9 @@ test('fluxos do seed: busca ao vivo, favoritos, teclado com troco, estoque inlin
     const bag = page.getByTestId('pos-bag');
     await expect(bag).toContainText(primeiroNome);
 
-    // Toast discreto no canto
+    // Toast único no canto
     await page.getByLabel('Catálogo de produtos').locator('button:has-text("Brigadeiro artesanal")').click();
-    await expect(page.locator('.toast').last()).toContainText('Brigadeiro artesanal (Unidade) adicionado');
+    await expect(page.getByTestId('app-toast')).toContainText('Brigadeiro artesanal (Unidade) adicionado');
 
     // Sacola inline: desconto rápido 10%
     await bag.locator('button:has-text("Desconto 10%")').click();
@@ -232,10 +237,10 @@ test('fluxos do seed: busca ao vivo, favoritos, teclado com troco, estoque inlin
 
     // − / + na linha: 4 → 5 com toast; segue baixo (mín. 6); três toques saem do baixo
     await subirSuco.click();
-    await expect(page.locator('.toast').last()).toContainText('Suco natural de laranja: 4 → 5');
+    await expect(page.getByTestId('app-toast')).toContainText('Suco natural de laranja: 4 → 5');
     await subirSuco.click();
     await subirSuco.click();
-    await expect(page.locator('.toast').last()).toContainText('Suco natural de laranja: 6 → 7');
+    await expect(page.getByTestId('app-toast')).toContainText('Suco natural de laranja: 6 → 7');
     await expect(chipBaixos).toContainText('2');
 
     // Estado vazio de filtro/busca com "Limpar filtros"
