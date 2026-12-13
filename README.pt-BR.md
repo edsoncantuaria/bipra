@@ -34,6 +34,7 @@
 ## Links rápidos
 
 - [Arquitetura](./docs/arquitetura.md)
+- [Identidade visual](./docs/identidade.md)
 - [Decisões](./docs/decisions.md)
 - [Runbook de operação/deploy](./docs/runbook.md)
 - [Produto e jornada](./docs/produto.md)

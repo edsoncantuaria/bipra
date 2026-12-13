@@ -1,0 +1,28 @@
+{
+  "nome": "Bipra",
+  "slug": "bipra",
+  "descricao": "PDV e controle de caixa de balcão para pequeno comércio e MEI no Brasil, com venda rápida, pagamento misto, recibo térmico, estoque e fechamento com diferença na tela.",
+  "paleta": {
+    "campo": "#14110D",
+    "superficie": "#1A1712",
+    "tecla": "#221D17",
+    "borda": "#332B22",
+    "acao": "#E8B653",
+    "realce": "#F5B14C",
+    "tinta": "#F3EDE2",
+    "secundario": "#B8AE9E",
+    "fita_papel": "#F5EFE4",
+    "fita_tinta": "#171410"
+  },
+  "fontes": {
+    "display": "Manrope",
+    "corpo": "Manrope",
+    "mono": "JetBrains Mono",
+    "origem": "local (@fontsource-variable/manrope e @fontsource/jetbrains-mono)"
+  },
+  "forma": "balcão tátil, teclas grandes de caixa registradora e visor de total",
+  "navegacao": "praças de venda/fechamento via teclas físicas (Vender, Caixa, A receber, Estoque)",
+  "anti_padrao": "creme clarinho dominante, hero 2 colunas com screenshot, grade de cards iguais e trio clonado",
+  "campo": "preto-de-balcão #14110D dominante",
+  "layout": "Forma: balcão tátil, teclas grandes de caixa registradora e visor de total com fita térmica serrilhada creme saindo da fenda; Navegação: praças de venda/fechamento por teclas físicas F1-F4 (Vender, Caixa, A receber, Estoque); Anti-padrão: creme clarinho dominante, hero 2 colunas com screenshot, cards iguais e trio clonado; Campo: preto-de-balcão #14110D dominante sobre superfície #1A1712 com âmbar-tecla #E8B653 e tinta creme #F3EDE2."
+}

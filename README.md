@@ -25,6 +25,19 @@
 > Internal sale receipt only — **not a fiscal/tax document** (no NFC-e/SAT/NF-e). Pix is a static BR Code (no automatic confirmation). Demo data is fictional.
 
 <div align="center">
+  <img src="./docs/screenshots/landing-desktop.png" alt="Bipra counter cash-register landing on dark counter field with live total display and tactile keys" width="760">
+</div>
+
+## Screenshots
+
+| Surface | Capture |
+| --- | --- |
+| Landing (1440px) | ![Bipra landing desktop](./docs/screenshots/landing-desktop.png) |
+| Landing (390px) | ![Bipra landing mobile](./docs/screenshots/landing-mobile.png) |
+| Quick sale (POS) | ![Bipra POS screen](./docs/screenshots/pdv-desktop.png) |
+| Cash register | ![Bipra cash register screen](./docs/screenshots/caixa-desktop.png) |
+
+<div align="center">
   <img src="./docs/assets/preview.gif" alt="Real Bipra flow: sale, down payment with balance, partial receipt and receivables" width="760">
 </div>
 
