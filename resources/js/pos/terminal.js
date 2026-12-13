@@ -39,8 +39,10 @@ export function createPosTerminal(config) {
         cart: [],
         discountMode: 'brl',
         discountInput: '',
+        discountModalOpen: false,
+        draftDiscountMode: 'brl',
+        draftDiscountInput: '',
         customerName: '',
-        showDiscount: false,
         showCustomer: false,
         tenderOpen: false,
         payRows: [],
@@ -99,6 +101,11 @@ export function createPosTerminal(config) {
 
         get discountCents() {
             return calculateDiscountCents(this.subtotalCents, this.discountInput, this.discountMode);
+        },
+
+        /* Rascunho do desconto dentro do modal: só vira desconto de verdade no Aplicar. */
+        get draftDiscountCents() {
+            return calculateDiscountCents(this.subtotalCents, this.draftDiscountInput, this.draftDiscountMode);
         },
 
         get totalCents() {

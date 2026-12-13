@@ -98,7 +98,13 @@ export const checkoutActions = {
             this.lastSale = data.sale;
             this.clearCart();
             this.mobileCartOpen = false;
-            window.dispatchEvent(new CustomEvent('pos-toast', { detail: `Venda ${data.sale.code} concluída!` }));
+            window.dispatchEvent(new CustomEvent('pos-toast', {
+                detail: {
+                    msg: `Venda ${data.sale.code} concluída`,
+                    actionLabel: 'Ver recibo',
+                    actionHref: data.sale.receipt_url,
+                },
+            }));
         } catch {
             this.enqueueOffline(payload);
             this.clearCart();

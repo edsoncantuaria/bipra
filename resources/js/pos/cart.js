@@ -89,14 +89,41 @@ export const cartActions = {
         this.cart.splice(index, 1);
     },
 
-    /* Desconto rápido 5%/10%: toca de novo para tirar. */
-    setQuickDiscount(pct) {
-        if (this.discountMode === 'pct' && this.discountInput === String(pct)) {
-            this.discountInput = '';
+    /* Desconto da venda vive num modal próprio: abre com o desconto atual
+       como rascunho, aplica só no "Aplicar desconto". */
+    openDiscountModal() {
+        this.draftDiscountMode = this.discountMode;
+        this.draftDiscountInput = this.discountInput;
+        this.discountModalOpen = true;
+        this.$nextTick(() => this.$refs.discountField?.focus());
+    },
+
+    closeDiscountModal() {
+        this.discountModalOpen = false;
+    },
+
+    /* Atalho do modal: toca no mesmo atalho para limpar o rascunho. */
+    setDraftQuickDiscount(pct) {
+        if (this.draftDiscountMode === 'pct' && this.draftDiscountInput === String(pct)) {
+            this.draftDiscountInput = '';
             return;
         }
-        this.discountMode = 'pct';
-        this.discountInput = String(pct);
+        this.draftDiscountMode = 'pct';
+        this.draftDiscountInput = String(pct);
+    },
+
+    applyDiscountModal() {
+        this.discountMode = this.draftDiscountMode;
+        this.discountInput = this.draftDiscountInput;
+        this.discountModalOpen = false;
+    },
+
+    clearDiscount() {
+        this.discountInput = '';
+        this.discountMode = 'brl';
+        this.draftDiscountInput = '';
+        this.draftDiscountMode = 'brl';
+        this.discountModalOpen = false;
     },
 
     async askClear() {
@@ -117,8 +144,11 @@ export const cartActions = {
         this.receivableCount = 1;
         this.receivableCustomDates = {};
         this.discountInput = '';
+        this.discountMode = 'brl';
+        this.discountModalOpen = false;
+        this.draftDiscountInput = '';
+        this.draftDiscountMode = 'brl';
         this.customerName = '';
-        this.showDiscount = false;
         this.showCustomer = false;
         this.tenderOpen = false;
         this.activeResult = 0;

@@ -14,6 +14,6 @@
         data-testid="mobile-pay"
         class="ml-auto inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-primary px-4 text-[14px] font-bold text-primary-foreground transition hover:bg-primary-hover active:translate-y-px disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground max-[480px]:h-12 max-[480px]:px-3 max-[480px]:text-[13.5px]"
     >
-        <span>Cobrar</span><span aria-hidden="true">·</span><span class="font-extrabold tabular-nums" x-text="window.formatBrl(totalCents)"></span>
+        <span>Cobrar venda</span>
     </button>
 </div>

@@ -74,7 +74,6 @@
                 <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3.5 gap-y-1.5 border-b border-border px-4 py-2.5 last:border-b-0 max-sm:gap-x-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
                     <button type="button" class="stock-name flex min-h-12 items-center gap-3 p-2.5 text-left text-[14px] font-bold tracking-tight hover:text-primary-text" @click="openDetail(product.id)">
                         <img x-show="product.photo_url" :src="product.photo_url" alt="" class="estoque-foto" style="display:none">
-                        <span x-show="!product.photo_url" class="estoque-sem-foto" aria-hidden="true" x-text="product.name.slice(0, 1).toUpperCase()"></span>
                         <span>
                         <span x-text="product.name"></span>
                         <span class="mt-0.5 block font-mono text-[11px] font-normal text-muted-foreground" x-text="(product.sku || '—') + ' · ' + (product.barcode || '—')"></span>

@@ -261,7 +261,7 @@
     animation: item-in 0.2s ease;
 }
 
-/* Toast discreto no canto: o caixa fala baixo (2,5 s, máx. 3 na pilha) */
+/* Toast único acionável no canto */
 .toast-stack {
     position: fixed;
     z-index: 80;
@@ -274,18 +274,57 @@
 }
 
 .toast {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 10px;
     background: var(--color-foreground);
     color: var(--color-background);
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 10px 12px 10px 14px;
     font-size: 13px;
     font-weight: 500;
     box-shadow: var(--shadow-float);
     animation: toast-in 0.18s ease-out;
-    max-width: min(420px, calc(100vw - 40px));
+    max-width: min(460px, calc(100vw - 32px));
+}
+
+.toast-action {
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: var(--color-background);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.toast-action:hover {
+    opacity: 0.85;
+}
+
+.toast-close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--color-background);
+    opacity: 0.72;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 4px;
+}
+
+.toast-close:hover {
+    opacity: 1;
 }
 
 .toast::before {
@@ -295,6 +334,17 @@
     border-radius: 2px;
     background: var(--color-accent-line);
     flex: none;
+}
+
+/* No celular/tablet o aviso entra pelo topo: as sheets e os modais ancoram na
+   base (e a barra fixa do total vive lá embaixo), então a base sempre colide */
+@media (max-width: 1279px) {
+    .toast-stack {
+        left: 12px;
+        right: 12px;
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        bottom: auto;
+    }
 }
 
 .toast b {
@@ -542,7 +592,5 @@
 .ui-numero-passo { width: 40px; flex: none; border: 1px solid var(--color-input); border-radius: 6px; background: var(--color-card); color: var(--color-foreground); font-size: 16px; font-weight: 600; cursor: pointer; }
 .ui-numero-passo:hover { background: var(--color-muted); }
 input[type="search"]::-webkit-search-cancel-button { display: none; }
-.produto-foto { width: 100%; height: 96px; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }
-.produto-sem-foto { display: grid; place-items: center; height: 96px; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-muted); color: var(--color-muted-foreground); font-size: 20px; font-weight: 600; }
-.estoque-foto { width: 44px; height: 44px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }
-.estoque-sem-foto { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-muted); color: var(--color-muted-foreground); font-weight: 600; }
+.produto-foto { width: 100%; height: 84px; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }
+.estoque-foto { width: 40px; height: 40px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-border); }

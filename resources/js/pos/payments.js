@@ -35,6 +35,7 @@ export const paymentActions = {
         this.errorMsg = '';
         this.mobileCartOpen = false;
         this.pixModal = null;
+        this.discountModalOpen = false;
         this.payRows = [];
         this.cashPad = createKeypadPad();
         this.allowPartial = false;

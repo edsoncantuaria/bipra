@@ -20,14 +20,42 @@
     class="min-h-screen bg-background text-foreground antialiased"
     x-data="{
         pinModal: false,
-        toasts: [],
+        toast: null,
         toastId: 0,
+        toastTimer: null,
         toastMsg: @js(session('toast')),
         pushToast(detail) {
+            if (!detail) return;
+            if (this.toastTimer) clearTimeout(this.toastTimer);
             const id = ++this.toastId;
-            this.toasts.push({ id, msg: detail });
-            if (this.toasts.length > 3) this.toasts.shift();
-            setTimeout(() => { this.toasts = this.toasts.filter((t) => t.id !== id); }, 2500);
+            const normalized = typeof detail === 'string'
+                ? { id, msg: detail, actionLabel: null, actionHref: null, actionEvent: null, actionPayload: null, duration: 3500 }
+                : {
+                    id,
+                    msg: detail.msg || '',
+                    actionLabel: detail.actionLabel || null,
+                    actionHref: detail.actionHref || null,
+                    actionEvent: detail.actionEvent || null,
+                    actionPayload: detail.actionPayload ?? null,
+                    duration: detail.duration || (detail.actionLabel ? 6000 : 3500),
+                };
+            if (!normalized.msg) return;
+            this.toast = normalized;
+            this.toastTimer = setTimeout(() => {
+                if (this.toast?.id === id) this.toast = null;
+            }, normalized.duration);
+        },
+        runToastAction() {
+            if (!this.toast) return;
+            const ev = this.toast.actionEvent;
+            const payload = this.toast.actionPayload;
+            this.dismissToast();
+            if (ev) window.dispatchEvent(new CustomEvent(ev, { detail: payload }));
+        },
+        dismissToast() {
+            if (this.toastTimer) clearTimeout(this.toastTimer);
+            this.toastTimer = null;
+            this.toast = null;
         },
         init() {
             if (this.toastMsg) this.pushToast(this.toastMsg);
@@ -36,11 +64,18 @@
     }"
 >
 
-{{-- Toasts discretos no canto (2,5 s, máx. 3 na pilha) --}}
+{{-- Toast único acionável no canto --}}
 <div class="toast-stack" aria-live="polite">
-    <template x-for="toast in toasts" :key="toast.id">
-        <div class="toast" role="status" x-text="toast.msg"></div>
-    </template>
+    <div x-show="toast" x-cloak class="toast" role="status" data-testid="app-toast">
+        <span class="min-w-0 flex-1" x-text="toast?.msg"></span>
+        <template x-if="toast?.actionLabel && toast?.actionHref">
+            <a :href="toast.actionHref" class="toast-action" x-text="toast.actionLabel"></a>
+        </template>
+        <template x-if="toast?.actionLabel && toast?.actionEvent">
+            <button type="button" @click="runToastAction()" class="toast-action" x-text="toast.actionLabel"></button>
+        </template>
+        <button type="button" @click="dismissToast()" aria-label="Fechar aviso" class="toast-close">×</button>
+    </div>
 </div>
 
 @php
@@ -84,16 +119,16 @@
 
         <div class="ml-auto flex items-center gap-2.5">
             @if($cashOpen === true)
-                <span class="hidden items-center gap-1.5 rounded-[8px] bg-info/12 px-3 py-1 text-xs font-bold text-info sm:inline-flex">
-                    <span class="h-1.5 w-1.5 rounded-[8px] bg-info"></span>
+                <span class="hidden items-center gap-1.5 rounded-[6px] bg-info/12 px-3 py-1 text-xs font-semibold text-info sm:inline-flex">
+                    <span class="h-1.5 w-1.5 rounded-full bg-info"></span>
                     Caixa #{{ $cashCode }} aberto
                 </span>
             @elseif($cashOpen === false)
-                <a href="{{ route('cash.index') }}" class="hidden rounded-[8px] bg-warning/15 px-3 py-1 text-xs font-bold text-warning-text hover:underline sm:inline-flex">Caixa fechado · abrir</a>
+                <a href="{{ route('cash.index') }}" class="hidden rounded-[6px] bg-warning/15 px-3 py-1 text-xs font-semibold text-warning-text hover:underline sm:inline-flex">Caixa fechado · abrir</a>
             @endif
-            <span class="hidden text-[13px] font-bold text-muted-foreground lg:inline">{{ $userName }}</span>
-            <a href="{{ route('reports.index') }}" @can('view-reports') class="hidden h-9 items-center rounded-[8px] px-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex" @endcan>Relat.</a>
-            <a href="{{ route('settings.index') }}" class="hidden h-9 items-center rounded-[8px] px-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex">Config.</a>
+            <span class="hidden text-[13px] font-semibold text-muted-foreground lg:inline">{{ $userName }}</span>
+            <a href="{{ route('reports.index') }}" @can('view-reports') class="hidden h-9 items-center rounded-[6px] px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex" @endcan>Relat.</a>
+            <a href="{{ route('settings.index') }}" class="hidden h-9 items-center rounded-[6px] px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex">Config.</a>
             <button type="button" onclick="window.posTheme.toggle()" aria-label="Alternar tema claro e escuro" class="flex h-9 w-9 items-center justify-center rounded-[6px] border border-input text-muted-foreground hover:bg-muted hover:text-foreground">
                 <svg class="h-4 w-4 icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg class="h-4 w-4 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -127,23 +162,23 @@
 
 {{-- Navegação inferior no celular --}}
 <nav aria-label="Navegação principal" class="bottomnav-shell fixed inset-x-0 bottom-0 z-50 flex h-[var(--nav-h)] items-stretch border-t border-border bg-card px-2 pb-[env(safe-area-inset-bottom)] sm:hidden">
-    <a href="{{ route('pos.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[10.5px] font-bold {{ request()->routeIs('pos.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
+    <a href="{{ route('pos.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10.5px] font-semibold {{ request()->routeIs('pos.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
         Vender
     </a>
-    <a href="{{ route('cash.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[10.5px] font-bold {{ request()->routeIs('cash.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
+    <a href="{{ route('cash.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10.5px] font-semibold {{ request()->routeIs('cash.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
         Caixa
     </a>
-    <a href="{{ route('receivables.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[10.5px] font-bold {{ request()->routeIs('receivables.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
+    <a href="{{ route('receivables.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10.5px] font-semibold {{ request()->routeIs('receivables.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
         A receber
     </a>
-    <a href="{{ route('products.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[10.5px] font-bold {{ request()->routeIs('products.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
+    <a href="{{ route('products.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10.5px] font-semibold {{ request()->routeIs('products.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
         Estoque
     </a>
-    <a href="{{ route('sales.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[8px] text-[10.5px] font-bold {{ request()->routeIs('sales.*', 'receipts.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
+    <a href="{{ route('sales.index') }}" class="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[6px] text-[10.5px] font-semibold {{ request()->routeIs('sales.*', 'receipts.*') ? 'text-primary-text' : 'text-muted-foreground' }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v18l-3.5-2-3.5 2-3.5-2L5 21V3a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>
         Recibos
     </a>
