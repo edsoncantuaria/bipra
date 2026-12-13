@@ -225,4 +225,18 @@ test('ciclo completo: à vista, crédito 3x, parcial sem cliente, entrada+2x, fi
     await expect(page.getByTestId('receivables-list')).toContainText('Fiado sem retorno');
 
     expect(consoleErrors, `Erros de console: ${consoleErrors.join('; ')}`).toEqual([]);
+
+    // 11. Abertura de caixa em modal no PDV (o caixa foi fechado no passo 10)
+    await page.goto('/pdv');
+    await page.waitForLoadState('networkidle');
+    await page.getByTestId('open-register').click();
+    const openModal = page.getByTestId('open-register-modal');
+    await expect(openModal).toBeVisible();
+    await expect(openModal.getByLabel('Fundo de troco (R$)')).toHaveValue('100,00');
+    await openModal.getByRole('button', { name: 'Abrir caixa agora' }).click();
+    await expect(page).toHaveURL(/caixa/);
+    await expect(page.getByTestId('app-toast')).toContainText('aberto com fundo');
+    await page.goto('/pdv');
+    await expect(page.getByTestId('open-register')).toHaveCount(0);
+
 });
