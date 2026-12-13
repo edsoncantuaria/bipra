@@ -58,10 +58,12 @@ for (const width of [360, 768, 1440]) {
 test('landing: troca de idioma, índice da fita e alternância de tema', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.getByRole('link', { name: 'English version' }).first().click();
+    await page.getByRole('button', { name: 'Português (Brasil)' }).click();
+    await page.getByRole('menuitem', { name: 'English' }).click();
     await expect(page).toHaveURL(/\/en$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await page.getByRole('link', { name: 'versão em português' }).first().click();
+    await page.getByRole('button', { name: 'EN, English' }).click();
+    await page.getByRole('menuitem', { name: 'Português (Brasil)' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 
     // A faixa de links aponta para as telas reais e para as seções
