@@ -20,7 +20,7 @@ O link chega por e-mail, vale por tempo limitado e só pode ser usado uma vez.
 
 @section('form')
 <h1 class="text-3xl font-bold tracking-tight">Recuperar acesso</h1>
-<p class="mt-2 text-sm text-muted-foreground">Informe o e-mail do cadastro. Se ele existir, enviamos as instruções de redefinição.</p>
+<p class="mt-2 text-sm text-muted-foreground">Informe o e-mail do cadastro. Se ele existir, as instruções de redefinição chegam por e-mail.</p>
 
 <form method="POST" action="{{ route('password.email') }}" class="mt-8 space-y-5">
     @csrf
