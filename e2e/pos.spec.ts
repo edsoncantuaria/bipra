@@ -460,3 +460,20 @@ test('telas principais com seed: capturas reais em 1440 e 390', async ({ page })
     await page.goto('/');
     await page.screenshot({ path: path.join(outShots, 'mobile.png'), animations: 'disabled' });
 });
+
+test('vendas: chips de status filtram sem botao Filtrar; chip ativo remove o filtro', async ({ page }) => {
+    await page.goto('/entrar');
+    await page.fill('#email', 'dono@exemplo.test');
+    await page.fill('#password', 'SenhaForte123!');
+    await page.click('button[type="submit"]');
+    await expect(page).toHaveURL(/pdv/);
+
+    await page.goto('/vendas');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('button', { name: 'Filtrar', exact: true })).toHaveCount(0);
+    await page.getByTestId('sales-status-chip-completed').click();
+    await expect(page).toHaveURL(/status=completed/);
+    await expect(page.getByTestId('sales-status-chip-completed')).toHaveAttribute('aria-label', /Remover filtro/);
+    await page.getByTestId('sales-status-chip-completed').click();
+    await expect(page).not.toHaveURL(/status=completed/);
+});

@@ -8,20 +8,22 @@
         <div>
             <h1 class="text-[20px] font-extrabold tracking-tight">Vendas e recibos</h1>
             <p class="mt-1 text-sm text-muted-foreground">Consulte vendas, imprima segunda via térmica/PDF ou compartilhe por link.</p>
+            <i class="fillet mt-2" style="width:48px" aria-hidden="true"></i>
         </div>
         <a href="{{ route('pos.index') }}" class="inline-flex h-12 items-center rounded-[6px] bg-primary px-5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Nova venda</a>
     </div>
 
-    <form method="GET" class="flex flex-wrap gap-2">
+    <form method="GET" class="flex flex-wrap items-center gap-2">
         <input name="q" value="{{ $search }}" placeholder="Buscar nº do recibo ou cliente..." aria-label="Buscar venda" class="h-12 w-64 rounded-[6px] border border-border bg-card px-3.5 text-sm">
-        <select name="status" aria-label="Filtrar por status" class="h-12 rounded-[6px] border border-border bg-card px-3 text-sm font-bold">
-            <option value="">Todos os status</option>
-            <option value="completed" @selected($status === 'completed')>Quitadas</option>
-            <option value="partial" @selected($status === 'partial')>Parciais</option>
-            <option value="written_off" @selected($status === 'written_off')>Encerradas por perda</option>
-            <option value="cancelled" @selected($status === 'cancelled')>Canceladas</option>
-        </select>
-        <button type="submit" class="h-12 rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Filtrar</button>
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por status">
+            @foreach(['completed' => 'Quitadas', 'partial' => 'Parciais', 'written_off' => 'Encerradas por perda', 'cancelled' => 'Canceladas'] as $value => $label)
+                @if($status === $value)
+                    <a href="{{ route('sales.index', array_filter(['q' => $search])) }}" data-testid="sales-status-chip-{{ $value }}" class="inline-flex h-12 items-center gap-1.5 rounded-[6px] border border-accent-line bg-accent px-3.5 text-sm font-bold text-primary-text" aria-label="Remover filtro {{ $label }}">{{ $label }} <span aria-hidden="true">×</span></a>
+                @else
+                    <button type="submit" name="status" value="{{ $value }}" data-testid="sales-status-chip-{{ $value }}" class="inline-flex h-12 items-center rounded-[6px] border border-border bg-card px-3.5 text-sm font-bold hover:bg-muted">{{ $label }}</button>
+                @endif
+            @endforeach
+        </div>
     </form>
 
     <section class="overflow-hidden rounded-[6px] border border-border bg-card shadow-soft">
@@ -29,6 +31,7 @@
             <div class="py-8 text-center">
                 <div class="text-base font-bold">Nenhuma venda registrada</div>
                 <p class="mt-1 text-sm text-muted-foreground">Abra o caixa e faça sua primeira venda para emitir recibos.</p>
+                <a href="{{ route('pos.index') }}" class="mt-4 inline-flex h-12 items-center rounded-[6px] bg-primary px-5 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Nova venda</a>
             </div>
         @else
             <div class="overflow-x-auto">
