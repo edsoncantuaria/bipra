@@ -122,7 +122,7 @@ class CashRegisterController extends Controller
             );
 
             return redirect()->route('cash.show', $closed)
-                ->with('toast', "Caixa #{$closed->code} fechado. Diferença: ".Money::format((int) $closed->difference_cents).'. Imprima o fechamento quando quiser.');
+                ->with('toast', "Caixa #{$closed->code} fechado com sucesso. Diferença: ".Money::format((int) $closed->difference_cents).'. Imprima o fechamento quando quiser.');
         } catch (DomainException|\InvalidArgumentException $e) {
             return back()->withErrors(['close' => $e->getMessage()])->withInput();
         }
