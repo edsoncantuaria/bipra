@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlingController;
 use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CnpjController;
 use App\Http\Controllers\HealthController;
@@ -93,6 +94,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/integracoes/webhooks', [IntegrationController::class, 'createWebhook'])->name('integrations.webhooks.create');
     Route::delete('/integracoes/webhooks/{webhook}', [IntegrationController::class, 'deleteWebhook'])->name('integrations.webhooks.delete');
     Route::post('/integracoes/entregas/{delivery}/reenviar', [IntegrationController::class, 'retryDelivery'])->name('integrations.deliveries.retry');
+    Route::get('/integracoes/bling/conectar', [BlingController::class, 'connect'])->name('integrations.bling.connect');
+    Route::get('/integracoes/bling/retorno', [BlingController::class, 'callback'])->name('integrations.bling.callback');
+    Route::post('/integracoes/bling/desconectar', [BlingController::class, 'disconnect'])->name('integrations.bling.disconnect');
+    Route::post('/integracoes/bling/sincronizar/{kind}', [BlingController::class, 'sync'])->name('integrations.bling.sync');
+    Route::post('/integracoes/bling/logs/{log}/reprocessar', [BlingController::class, 'retry'])->name('integrations.bling.retry');
 
     Route::get('/consulta/cnpj/{cnpj}', [CnpjController::class, 'show'])->middleware('throttle:20,1')->name('cnpj.show');
     Route::get('/configuracoes', [SettingsController::class, 'index'])->name('settings.index');

@@ -7,7 +7,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold tracking-tight">Integrações, API v1 e Webhooks</h1>
-            <p class="text-xs text-muted-foreground">Conecte o Bipra ao seu ERP (Bling, Tiny), loja virtual ou automação com tokens por escopo e webhooks assinados.</p>
+            <p class="text-xs text-muted-foreground">Conexão com ERP (Bling), loja virtual ou automação com tokens por escopo e webhooks assinados.</p>
         </div>
         <div class="flex gap-2">
             <a href="{{ route('api.v1.openapi') }}" target="_blank" class="inline-flex h-11 items-center rounded-[8px] border border-input bg-card px-4 text-sm font-semibold hover:bg-muted">OpenAPI JSON</a>
@@ -17,7 +17,7 @@
 
     @if(session('new_api_token'))
         <div class="rounded-[6px] border border-success/40 bg-success/10 p-4 text-xs">
-            <div class="font-bold text-success-text">Copie seu novo token agora (não será exibido novamente):</div>
+            <div class="font-bold text-success-text">Copie o novo token agora (não será exibido novamente):</div>
             <code class="mt-2 block break-all rounded-[8px] bg-card p-2.5 font-bold text-foreground">{{ session('new_api_token') }}</code>
         </div>
     @endif
@@ -39,6 +39,100 @@
                     <div class="mt-0.5 text-sm font-semibold">{{ ['escpos' => 'Térmica ESC/POS', 'pix_static' => 'Pix BR Code estático', 'whatsapp_link' => 'Link de WhatsApp', 'browser' => 'Impressão do navegador'][$name] ?? (str_starts_with((string) $name, 'none') ? 'Não configurado' : $name) }}</div>
                 </div>
             @endforeach
+        </div>
+    </section>
+
+
+    {{-- Bling: produtos, pedidos e estoque --}}
+    <section class="rounded-[6px] border border-border bg-card p-6 shadow-soft" aria-label="Integração com o Bling">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-base font-bold tracking-tight">Bling · produtos, pedidos e estoque</h2>
+                <p class="mt-0.5 text-xs text-muted-foreground">Envia produtos e pedidos de venda, atualiza o saldo de estoque e traz o catálogo do Bling.</p>
+            </div>
+            @if($blingLive)
+                <span class="rounded-[8px] bg-success/15 px-2.5 py-1 text-xs font-extrabold text-success-text">Conectado</span>
+            @else
+                <span class="rounded-[8px] bg-warning/15 px-2.5 py-1 text-xs font-extrabold text-warning-text">Modo teste · sem credencial</span>
+            @endif
+        </div>
+
+        @if(! $blingLive)
+            <p class="mt-3 rounded-[6px] border border-warning/40 bg-warning/10 px-3.5 py-2.5 text-xs font-medium">
+                Modo teste honesto: as sincronizações abaixo montam o envio real e registram no log como
+                <strong>simulado</strong>, mas nada sai para o Bling até a conta ser conectada.
+                @if(! $blingCredentials)
+                    Para conectar, defina <code>BLING_CLIENT_ID</code> e <code>BLING_CLIENT_SECRET</code> no servidor.
+                @endif
+            </p>
+        @elseif($blingConnection->last_sync_at)
+            <p class="mt-3 text-xs text-muted-foreground">Última sincronização: {{ $blingConnection->last_sync_at->timezone(config('pos.timezone'))->format('d/m/Y H:i') }}.</p>
+        @endif
+
+        <div class="mt-4 flex flex-wrap gap-2">
+            @if($blingLive)
+                <form method="POST" action="{{ route('integrations.bling.disconnect') }}" data-confirm="Desconectar o Bling?" data-confirm-text="As sincronizações voltam ao modo teste e nada mais é enviado." data-confirm-label="Desconectar" data-confirm-tone="danger">
+                    @csrf
+                    <button type="submit" class="h-10 rounded-[8px] border border-destructive/40 px-4 text-sm font-semibold text-destructive">Desconectar</button>
+                </form>
+            @else
+                <a href="{{ route('integrations.bling.connect') }}" class="inline-flex h-10 items-center rounded-[8px] bg-primary px-4 text-sm font-extrabold text-primary-foreground hover:bg-primary-hover">Conectar ao Bling</a>
+            @endif
+            <form method="POST" action="{{ route('integrations.bling.sync', 'produtos') }}">@csrf
+                <button type="submit" class="h-10 rounded-[8px] border border-input bg-background px-4 text-sm font-semibold hover:bg-muted">Enviar produtos</button>
+            </form>
+            <form method="POST" action="{{ route('integrations.bling.sync', 'vendas') }}">@csrf
+                <button type="submit" class="h-10 rounded-[8px] border border-input bg-background px-4 text-sm font-semibold hover:bg-muted">Enviar vendas recentes</button>
+            </form>
+            <form method="POST" action="{{ route('integrations.bling.sync', 'estoque') }}">@csrf
+                <button type="submit" class="h-10 rounded-[8px] border border-input bg-background px-4 text-sm font-semibold hover:bg-muted">Atualizar estoque</button>
+            </form>
+            <form method="POST" action="{{ route('integrations.bling.sync', 'trazer-produtos') }}">@csrf
+                <button type="submit" class="h-10 rounded-[8px] border border-input bg-background px-4 text-sm font-semibold hover:bg-muted">Trazer produtos do Bling</button>
+            </form>
+        </div>
+
+        <div class="mt-5 border-t border-border pt-4">
+            <h3 class="text-sm font-bold">Log de sincronização</h3>
+            @if($blingLogs->isEmpty())
+                <p class="mt-2 text-xs text-muted-foreground">Nenhuma sincronização ainda. Use os botões acima — em modo teste, o envio aparece aqui como simulado.</p>
+            @else
+                <div class="mt-3 overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-border text-muted-foreground">
+                                <th class="py-2 pr-3 font-bold">Quando</th>
+                                <th class="py-2 pr-3 font-bold">Tipo</th>
+                                <th class="py-2 pr-3 font-bold">Registro</th>
+                                <th class="py-2 pr-3 font-bold">Situação</th>
+                                <th class="hidden py-2 pr-3 font-bold lg:table-cell">Detalhe</th>
+                                <th class="py-2 text-right font-bold">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            @foreach($blingLogs as $log)
+                                <tr>
+                                    <td class="py-2.5 pr-3 tabular-nums">{{ $log->created_at->timezone(config('pos.timezone'))->format('d/m H:i') }}</td>
+                                    <td class="py-2.5 pr-3 font-semibold">{{ $log->kindLabel() }}</td>
+                                    <td class="py-2.5 pr-3">{{ $log->reference }}</td>
+                                    <td class="py-2.5 pr-3">
+                                        <span class="rounded-[8px] px-2 py-0.5 text-[11px] font-extrabold {{ $log->status === 'ok' ? 'bg-success/15 text-success-text' : ($log->status === 'erro' ? 'bg-destructive/10 text-destructive' : 'bg-warning/15 text-warning-text') }}">{{ $log->statusLabel() }}</span>
+                                    </td>
+                                    <td class="hidden max-w-[320px] py-2.5 pr-3 text-muted-foreground lg:table-cell">{{ $log->message }}</td>
+                                    <td class="py-2.5 text-right">
+                                        @if($log->status !== 'ok')
+                                            <form method="POST" action="{{ route('integrations.bling.retry', $log) }}">
+                                                @csrf
+                                                <button type="submit" class="font-bold text-primary-text hover:underline">Reprocessar</button>
+                                            </form>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
         </div>
     </section>
 

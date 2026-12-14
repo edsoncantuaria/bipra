@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Store extends Model
 {
@@ -83,6 +84,18 @@ class Store extends Model
     public function webhooks(): HasMany
     {
         return $this->hasMany(Webhook::class);
+    }
+
+    /** @return HasOne<BlingConnection, $this> */
+    public function blingConnection(): HasOne
+    {
+        return $this->hasOne(BlingConnection::class);
+    }
+
+    /** @return HasMany<BlingSyncLog, $this> */
+    public function blingSyncLogs(): HasMany
+    {
+        return $this->hasMany(BlingSyncLog::class);
     }
 
     /** @return HasMany<NfeImport, $this> */
