@@ -98,6 +98,18 @@ class Store extends Model
         return $this->hasMany(BlingSyncLog::class);
     }
 
+    /** @return HasMany<Supplier, $this> */
+    public function suppliers(): HasMany
+    {
+        return $this->hasMany(Supplier::class);
+    }
+
+    /** @return HasMany<SupplierQuote, $this> */
+    public function supplierQuotes(): HasMany
+    {
+        return $this->hasMany(SupplierQuote::class);
+    }
+
     /** @return HasMany<NfeImport, $this> */
     public function nfeImports(): HasMany
     {

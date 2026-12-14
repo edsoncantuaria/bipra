@@ -29,6 +29,9 @@ return [
         'token_url' => env('BLING_TOKEN_URL', 'https://www.bling.com.br/Api/v3/oauth/token'),
     ],
 
+    // Comparador de fornecedores: queda mínima (%) para destacar no painel.
+    'supplier_price_drop_percent' => (float) env('POS_SUPPLIER_PRICE_DROP_PERCENT', 5),
+
     'webhooks' => [
         'timeout_seconds' => (int) env('POS_WEBHOOK_TIMEOUT', 5),
         'max_attempts' => (int) env('POS_WEBHOOK_MAX_ATTEMPTS', 3),

@@ -43,7 +43,7 @@
 
 ## What it is
 
-A self-hosted Point of Sale built with **Laravel 13**, PHP 8.3+, Blade + Alpine.js and SQLite (WAL) (MySQL/PostgreSQL via `.env`). It covers day-to-day counter operation: cash register open/close with per-method conference, printable Z close (thermal 58/80 mm and PDF) and shift history, fast checkout (barcode, discount, mixed payment, change), simple inventory, thermal/A4/public receipt, and a pluggable REST API (`/api/v1`) with HMAC-signed webhooks.
+A self-hosted Point of Sale built with **Laravel 13**, PHP 8.3+, Blade + Alpine.js and SQLite (WAL) (MySQL/PostgreSQL via `.env`). It covers day-to-day counter operation: cash register open/close with per-method conference, printable Z close (thermal 58/80 mm and PDF) and shift history, fast checkout (barcode, discount, mixed payment, change), simple inventory, supplier price comparison (best current price, savings, quote history, drop alerts, pasted/CSV price tables), thermal/A4/public receipt, and a pluggable REST API (`/api/v1`) with HMAC-signed webhooks.
 
 ## What it is not
 
@@ -93,6 +93,7 @@ Demo credential (local/seed only, never shown in the UI): `dono@exemplo.test` / 
 | Pix BR Code CRC16 against the standard vector; BRL money in cents; six-digit TOTP; ESC/POS drawer kick | `tests/Unit/DomainSupportTest.php` |
 | API v1: scopes, idempotent sale, signed webhook delivery, health and OpenAPI | `tests/Feature/ApiAndWebhookTest.php` |
 | Bling sync: test mode simulates and labels the log without any HTTP call; live mode sends product/sales order/stock, pulls the catalog by SKU, logs API errors and retries; OAuth connect requires app credentials and validates state | `tests/Feature/BlingSyncTest.php` |
+| Supplier price comparator: best latest quote per supplier, savings vs. the most expensive, history, price-drop alert, CSV/pasted table import linking products by name, manager-only, no cross-store delete | `tests/Feature/SupplierComparatorTest.php` |
 | A user without permission gets 403 on import; password reset flow | `tests/Feature/NfeImportTest.php`, `tests/Feature/PasswordResetTest.php` |
 
 ## How to test
