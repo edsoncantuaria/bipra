@@ -77,7 +77,7 @@ Credencial de demonstração (apenas local/seed, nunca exibida na tela): `dono@e
 
 | Recurso | O que você pode verificar |
 |---|---|
-| Caixa do dia | Abrir com fundo, registrar sangria/suprimento, fechar com conferência por forma e justificativa de diferença |
+| Caixa do dia | Abrir com fundo, registrar sangria/suprimento, fechar com conferência por forma e justificativa de diferença; detalhe do turno com impressão térmica 58/80 mm e PDF do fechamento |
 | Venda rápida | Buscar produto, aplicar desconto, cobrar em pagamento misto, ver troco e emitir recibo |
 | Estoque | Cadastrar/ajustar produto, importar/exportar CSV, dar entrada por XML de NF-e |
 | Recibo | Tela térmica, PDF A4, link público `/r/{token}`, reimpressão auditada |
@@ -86,10 +86,10 @@ Credencial de demonstração (apenas local/seed, nunca exibida na tela): `dono@e
 
 ## O que faz
 
-- **Caixa:** abertura com fundo de troco; sangria e suprimento com motivo e teto por papel; fechamento imutável (Z) com esperado × contado por forma de pagamento, modo cego opcional e justificativa obrigatória para diferença.
+- **Caixa:** abertura com fundo de troco; sangria e suprimento com motivo e teto por papel; fechamento imutável (Z) com esperado × contado por forma de pagamento, modo cego opcional e justificativa obrigatória para diferença. Ao fechar, abre a tela de conferência do turno (movimentações, vendas, valor contado por extenso) com impressão térmica 58/80 mm e PDF; turno aberto imprime a parcial (X). O histórico de turnos fica visível mesmo sem caixa aberto.
 - **Venda:** busca instantânea, leitor de código de barras (USB/câmera), desconto em R$ ou %, pagamento misto com saldo vivo, atalhos de troco, fila offline (PWA) com sincronização idempotente.
 - **Estoque:** produtos/variações, baixa atômica na venda, estorno no cancelamento, entrada/saída/inventário, alerta de mínimo, importação/exportação CSV e entrada por XML de NF-e (prévia + confirmação).
-- **Recibo:** térmico 58/80 mm, PDF A4, reimpressão auditada, página pública sem login, envio por WhatsApp (link) e Pix BR Code estático.
+- **Recibo:** térmico 58/80 mm, PDF A4 com total por extenso, reimpressão auditada, página pública sem login, envio por WhatsApp (link) e Pix BR Code estático.
 - **Relatórios e dados:** faturamento, formas de pagamento, mais vendidos, ticket médio, diferenças de caixa, estoque baixo, acompanhamento opcional do limite anual MEI, exportação CSV/PDF/JSON, backup SQLite (`VACUUM INTO`) e exclusão permanente da conta.
 - **Integração:** API `/api/v1`, OpenAPI 3.1 (`/api/docs`), tokens por escopo, webhooks HMAC-SHA256 com idempotência/log, drivers desacoplados (impressora, pagamento, notificação, fiscal, ERP).
 
@@ -119,6 +119,7 @@ Cada item abaixo é validado no servidor (autoridade) e coberto por teste automa
 | Baixa como perda | Só venda parcial que não pode mais ser cancelada (parcela baixada ou caixa da venda fechado); motivo obrigatório; gerente ou dono; depois não aceita baixa nem cancelamento | `tests/Feature/InstallmentsAndReceivablesTest.php` |
 | Sangria x saldo em caixa | Sangria acima do saldo disponível em dinheiro é rejeitada | `tests/Feature/CashAndSalesTest.php` |
 | Fechamento de caixa | Contagem por forma; diferença = contado − esperado; justificativa obrigatória quando há diferença | `tests/Feature/CashAndSalesTest.php` |
+| Conferência e impressão do fechamento | Fechar abre o detalhe do turno; térmica 58/80 mm e PDF do Z (parcial X com turno aberto); histórico sem caixa aberto; recibo PDF com total por extenso; outra loja recebe 404 | `tests/Feature/CashCloseReceiptsTest.php`, `tests/Unit/AmountInWordsTest.php` |
 | Idempotência de venda offline | `client_uuid` repetido não duplica venda | `tests/Feature/CashAndSalesTest.php` |
 | XML de NF-e (upload) | DOCTYPE/entidade externa bloqueados; limite 1 MB; raiz NF-e/NFC-e; chave de acesso com 44 dígitos e DV; mesma chave não importa duas vezes na loja | `tests/Unit/NfeParserTest.php`, `tests/Feature/NfeImportTest.php` |
 | Autenticação e papéis | Rotas de operação exigem login; ações sensíveis exigem papel (dono/gerente/caixa) | `tests/Feature/AuthRolesAndSettingsTest.php` |

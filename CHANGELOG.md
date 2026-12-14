@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Cash shift detail screen (`/caixa/{turno}`): per-method conference (expected × counted), movements, shift sales and counted cash in words; closing redirects to it. Thermal 58/80 mm and PDF print of the Z close (X partial while open), shift history visible even with no open register, and receipt PDF now shows the total in words (pt-BR).
 - Credit card installments (1x-12x), down payment with balance, full store credit and a receivables screen (`/a-receber`) with per-installment settlement and receipts. Cash close and reports count only money actually received.
 - Write-off of the remaining balance for partial sales that can no longer be cancelled (settled installment or closed cash shift; reason required, audited, shown in reports and history).
 - Stock-in by NF-e/NFC-e XML: upload or paste the supplier note, review a readable preview (issuer, recipient, access key, totals, validation), match items by barcode/SKU/name or create products, and apply the stock-in with an audit record and per-store access-key idempotency. Read-only (no signature validation, no SEFAZ query); stock remains whole units.

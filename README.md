@@ -43,7 +43,7 @@
 
 ## What it is
 
-A self-hosted Point of Sale built with **Laravel 13**, PHP 8.3+, Blade + Alpine.js and SQLite (WAL) (MySQL/PostgreSQL via `.env`). It covers day-to-day counter operation: cash register open/close with difference tracking, fast checkout (barcode, discount, mixed payment, change), simple inventory, thermal/A4/public receipt, and a pluggable REST API (`/api/v1`) with HMAC-signed webhooks.
+A self-hosted Point of Sale built with **Laravel 13**, PHP 8.3+, Blade + Alpine.js and SQLite (WAL) (MySQL/PostgreSQL via `.env`). It covers day-to-day counter operation: cash register open/close with per-method conference, printable Z close (thermal 58/80 mm and PDF) and shift history, fast checkout (barcode, discount, mixed payment, change), simple inventory, thermal/A4/public receipt, and a pluggable REST API (`/api/v1`) with HMAC-signed webhooks.
 
 ## What it is not
 
@@ -89,6 +89,7 @@ Demo credential (local/seed only, never shown in the UI): `dono@exemplo.test` / 
 | Cash register lifecycle: mixed payment, cancellation, closing with difference, idempotent sale, low stock, immutable close | `tests/Feature/CashAndSalesTest.php` |
 | Credit installments 1x-12x; balance requires a customer name and matches the schedule; settlement goes to the current shift; cancellation rules; offline sync; ESC/POS balance | `tests/Unit/InstallmentPlanTest.php`, `tests/Feature/InstallmentsAndReceivablesTest.php` |
 | Cash close counting: unset method uses the expected value, counted values create a difference, negative counts are rejected | `tests/Unit/CashCloseCounterTest.php` |
+| Close detail: closing redirects to the conference screen (expected × counted per method, movements, shift sales), thermal/PDF Z print, history visible with no open shift, receipt PDF amount in words (pt-BR), no cross-store access | `tests/Feature/CashCloseReceiptsTest.php`, `tests/Unit/AmountInWordsTest.php` |
 | Pix BR Code CRC16 against the standard vector; BRL money in cents; six-digit TOTP; ESC/POS drawer kick | `tests/Unit/DomainSupportTest.php` |
 | API v1: scopes, idempotent sale, signed webhook delivery, health and OpenAPI | `tests/Feature/ApiAndWebhookTest.php` |
 | A user without permission gets 403 on import; password reset flow | `tests/Feature/NfeImportTest.php`, `tests/Feature/PasswordResetTest.php` |
