@@ -12,6 +12,9 @@ import { registerServiceWorker } from './lib/service-worker';
 import { posTheme } from './lib/theme';
 import { createPosTerminal } from './pos/terminal';
 import { initUiControls } from './components/ui-controls';
+import { initMorphChevrons } from './morph-chevron';
+
+initMorphChevrons();
 
 window.Alpine = Alpine;
 window.posTheme = posTheme;

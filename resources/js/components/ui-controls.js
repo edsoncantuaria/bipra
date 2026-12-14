@@ -44,7 +44,7 @@ function melhorarSelecao(select) {
     }
     const rotulo = select.getAttribute('aria-label');
     if (rotulo) botao.setAttribute('aria-label', rotulo);
-    botao.innerHTML = '<span data-rotulo></span><span class="ui-seta" aria-hidden="true"></span>';
+    botao.innerHTML = '<span data-rotulo></span><span class="ui-seta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path data-morph-chev d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     caixa.append(botao);
 
     const lista = document.createElement('ul');
