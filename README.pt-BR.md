@@ -90,6 +90,7 @@ Credencial de demonstração (apenas local/seed, nunca exibida na tela): `dono@e
 - **Venda:** busca instantânea, leitor de código de barras (USB/câmera), desconto em R$ ou %, pagamento misto com saldo vivo, atalhos de troco, fila offline (PWA) com sincronização idempotente.
 - **Estoque:** produtos/variações, baixa atômica na venda, estorno no cancelamento, entrada/saída/inventário, alerta de mínimo, importação/exportação CSV e entrada por XML de NF-e (prévia + confirmação).
 - **Recibo:** térmico 58/80 mm, PDF A4, reimpressão auditada, página pública sem login, envio por WhatsApp (link) e Pix BR Code estático.
+- **Comparador de fornecedores:** em Preços (`/fornecedores`, gerente ou dono), cotações por produto e fornecedor com melhor preço atual, economia contra o mais caro, histórico completo e alerta de queda (limite em `POS_SUPPLIER_PRICE_DROP_PERCENT`, padrão 5%). Tabela de preços entra colada ou em CSV (`fornecedor;produto;unidade;preço;data`); fornecedor novo é criado e produto com nome igual ao do estoque é vinculado.
 - **Relatórios e dados:** faturamento, formas de pagamento, mais vendidos, ticket médio, diferenças de caixa, estoque baixo, acompanhamento opcional do limite anual MEI, exportação CSV/PDF/JSON, backup SQLite (`VACUUM INTO`) e exclusão permanente da conta.
 - **Integração:** API `/api/v1`, OpenAPI 3.1 (`/api/docs`), tokens por escopo, webhooks HMAC-SHA256 com idempotência/log, drivers desacoplados (impressora, pagamento, notificação, fiscal, ERP).
 
@@ -121,6 +122,7 @@ Cada item abaixo é validado no servidor (autoridade) e coberto por teste automa
 | Fechamento de caixa | Contagem por forma; diferença = contado − esperado; justificativa obrigatória quando há diferença | `tests/Feature/CashAndSalesTest.php` |
 | Idempotência de venda offline | `client_uuid` repetido não duplica venda | `tests/Feature/CashAndSalesTest.php` |
 | XML de NF-e (upload) | DOCTYPE/entidade externa bloqueados; limite 1 MB; raiz NF-e/NFC-e; chave de acesso com 44 dígitos e DV; mesma chave não importa duas vezes na loja | `tests/Unit/NfeParserTest.php`, `tests/Feature/NfeImportTest.php` |
+| Comparador de fornecedores | Melhor cotação vigente por fornecedor, economia, histórico, alerta de queda, importação de tabela colada/CSV vinculando produto pelo nome; só gerente ou dono; outra loja não apaga cotação | `tests/Feature/SupplierComparatorTest.php` |
 | Autenticação e papéis | Rotas de operação exigem login; ações sensíveis exigem papel (dono/gerente/caixa) | `tests/Feature/AuthRolesAndSettingsTest.php` |
 | Limite de taxa (login/reset/API) | `throttle` nas rotas sensíveis de autenticação, recuperação e importação | `routes/web.php`, `tests/Feature/PasswordResetTest.php` |
 | Webhook HMAC | Assinatura HMAC-SHA256 verificável; reenvio/idempotência registrados | `tests/Feature/ApiAndWebhookTest.php` |
