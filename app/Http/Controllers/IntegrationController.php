@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Audit\AuditService;
+use App\Domain\Bling\BlingClient;
+use App\Domain\Bling\BlingSyncService;
 use App\Domain\Webhooks\WebhookDispatcher;
 use App\Drivers\Contracts\ErpConnector;
 use App\Drivers\Contracts\FiscalEmitter;
@@ -44,12 +46,16 @@ class IntegrationController extends Controller
                 ->get(),
             'availableScopes' => ApiToken::AVAILABLE_SCOPES,
             'availableEvents' => Webhook::EVENTS,
+            'blingConnection' => app(BlingSyncService::class)->connectionFor($store),
+            'blingLive' => app(BlingSyncService::class)->isLive($store),
+            'blingCredentials' => app(BlingClient::class)->credentialsConfigured(),
+            'blingLogs' => $store->blingSyncLogs()->latest()->limit(25)->get(),
             'drivers' => [
                 'Impressora' => app(PrinterDriver::class)->name(),
                 'Pagamento' => app(PaymentDriver::class)->name(),
                 'Notificação' => app(NotificationDriver::class)->name(),
                 'Fiscal' => app(FiscalEmitter::class)->name().' (ponto de extensão)',
-                'ERP' => app(ErpConnector::class)->name().' (ponto de extensão)',
+                'ERP' => app(ErpConnector::class)->name() === 'bling' ? 'Bling API v3' : 'Bling em modo teste (painel abaixo)',
             ],
         ]);
     }

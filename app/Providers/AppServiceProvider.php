@@ -7,6 +7,7 @@ use App\Drivers\Contracts\FiscalEmitter;
 use App\Drivers\Contracts\NotificationDriver;
 use App\Drivers\Contracts\PaymentDriver;
 use App\Drivers\Contracts\PrinterDriver;
+use App\Drivers\Erp\BlingErpConnector;
 use App\Drivers\Erp\NullErpConnector;
 use App\Drivers\Fiscal\NullFiscalEmitter;
 use App\Drivers\Notification\WhatsAppLinkDriver;
@@ -27,7 +28,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(PaymentDriver::class, fn () => new PixStaticPaymentDriver);
         $this->app->singleton(NotificationDriver::class, fn () => new WhatsAppLinkDriver);
         $this->app->singleton(FiscalEmitter::class, fn () => new NullFiscalEmitter);
-        $this->app->singleton(ErpConnector::class, fn () => new NullErpConnector);
+        $this->app->singleton(ErpConnector::class, fn ($app) => config('pos.drivers.erp') === 'bling'
+            ? $app->make(BlingErpConnector::class)
+            : new NullErpConnector);
     }
 
     public function boot(): void

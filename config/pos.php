@@ -20,6 +20,15 @@ return [
         'erp' => env('POS_ERP_DRIVER', 'none'),
     ],
 
+    // Bling API v3 (OAuth2). Sem credencial, a sincronização roda em modo teste.
+    'bling' => [
+        'client_id' => env('BLING_CLIENT_ID'),
+        'client_secret' => env('BLING_CLIENT_SECRET'),
+        'base_url' => env('BLING_BASE_URL', 'https://api.bling.com.br/Api/v3'),
+        'auth_url' => env('BLING_AUTH_URL', 'https://www.bling.com.br/Api/v3/oauth/authorize'),
+        'token_url' => env('BLING_TOKEN_URL', 'https://www.bling.com.br/Api/v3/oauth/token'),
+    ],
+
     'webhooks' => [
         'timeout_seconds' => (int) env('POS_WEBHOOK_TIMEOUT', 5),
         'max_attempts' => (int) env('POS_WEBHOOK_MAX_ATTEMPTS', 3),
