@@ -127,6 +127,7 @@
                 <a href="{{ route('cash.index') }}" class="hidden rounded-[6px] bg-counter-amber px-3 py-1 text-xs font-extrabold text-counter-amber-ink hover:bg-counter-amber-hi sm:inline-flex">Caixa fechado · abrir</a>
             @endif
             <span class="hidden text-[13px] font-semibold text-rail-muted lg:inline">{{ $userName }}</span>
+            <a href="{{ route('suppliers.index') }}" @can('manage-catalog') class="hidden h-9 items-center rounded-[6px] px-2 text-xs font-semibold {{ request()->routeIs('suppliers.*') ? 'text-counter-amber-hi' : 'text-rail-muted hover:bg-counter-key hover:text-rail-foreground' }} md:inline-flex" @endcan>Preços</a>
             <a href="{{ route('reports.index') }}" @can('view-reports') class="hidden h-9 items-center rounded-[6px] px-2 text-xs font-semibold text-rail-muted hover:bg-counter-key hover:text-rail-foreground md:inline-flex" @endcan>Relat.</a>
             <a href="{{ route('settings.index') }}" class="hidden h-9 items-center rounded-[6px] px-2 text-xs font-semibold text-rail-muted hover:bg-counter-key hover:text-rail-foreground md:inline-flex">Config.</a>
             <button type="button" onclick="window.posTheme.toggle()" aria-label="Alternar tema claro e escuro" class="flex h-9 w-9 items-center justify-center rounded-[6px] border border-rail-border bg-counter-key text-rail-muted hover:border-counter-amber hover:text-rail-foreground">

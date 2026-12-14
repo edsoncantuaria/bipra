@@ -14,6 +14,7 @@ use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReceivableController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('health');
@@ -82,6 +83,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/estoque/nfe/previa', [NfeImportController::class, 'show'])->name('nfe.show');
     Route::post('/estoque/nfe/aplicar', [NfeImportController::class, 'apply'])->middleware('throttle:20,1')->name('nfe.apply');
     Route::get('/estoque/nfe/notas', [NfeImportController::class, 'history'])->name('nfe.history');
+
+    Route::get('/fornecedores', [SupplierController::class, 'index'])->name('suppliers.index');
+    Route::post('/fornecedores', [SupplierController::class, 'storeSupplier'])->name('suppliers.store');
+    Route::post('/fornecedores/cotacoes', [SupplierController::class, 'storeQuote'])->name('suppliers.quotes.store');
+    Route::post('/fornecedores/cotacoes/importar', [SupplierController::class, 'importQuotes'])->name('suppliers.quotes.import');
+    Route::delete('/fornecedores/cotacoes/{quote}', [SupplierController::class, 'destroyQuote'])->name('suppliers.quotes.destroy');
 
     Route::get('/relatorios', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/relatorios/csv', [ReportController::class, 'exportCsv'])->name('reports.csv');

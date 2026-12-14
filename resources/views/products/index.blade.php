@@ -44,6 +44,7 @@
             </p>
         </div>
         <div class="flex flex-wrap gap-2">
+            <a href="{{ route('suppliers.index') }}" @can('manage-catalog') class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted" @endcan>Comparar preços</a>
             <a href="{{ route('products.export') }}" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Exportar CSV</a>
             @if($canManage)
                 <a href="{{ route('nfe.create') }}" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Entrada por NF-e</a>
@@ -107,7 +108,8 @@
                 @if($canManage)
                     <button type="button" @click="drawer = 'import'" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Importar CSV</button>
                 @endif
-                <a href="{{ route('products.export') }}" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Exportar CSV</a>
+                <a href="{{ route('suppliers.index') }}" @can('manage-catalog') class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted" @endcan>Comparar preços</a>
+            <a href="{{ route('products.export') }}" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Exportar CSV</a>
                 @if($canManage)
                     <a href="{{ route('nfe.create') }}" class="inline-flex h-11 items-center rounded-[6px] border border-input bg-card px-4 text-sm font-bold hover:bg-muted">Entrada por NF-e</a>
                 @endif

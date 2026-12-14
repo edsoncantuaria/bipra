@@ -20,6 +20,9 @@ return [
         'erp' => env('POS_ERP_DRIVER', 'none'),
     ],
 
+    // Comparador de fornecedores: queda mínima (%) para destacar no painel.
+    'supplier_price_drop_percent' => (float) env('POS_SUPPLIER_PRICE_DROP_PERCENT', 5),
+
     'webhooks' => [
         'timeout_seconds' => (int) env('POS_WEBHOOK_TIMEOUT', 5),
         'max_attempts' => (int) env('POS_WEBHOOK_MAX_ATTEMPTS', 3),
