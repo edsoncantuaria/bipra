@@ -49,7 +49,7 @@ A self-hosted Point of Sale built with **Laravel 13**, PHP 8.3+, Blade + Alpine.
 
 - Not a fiscal issuer (NFC-e/SAT/NF-e). NF-e XML import is read-only stock-in (no SEFAZ query, no signature validation).
 - Not an automatic Pix confirmer (static EMV BR Code; PSP driver needed for auto-confirmation).
-- Not an ERP/accounting suite.
+- Not an ERP/accounting suite. It syncs with Bling (API v3, OAuth2): products, sales orders and stock balances out, product catalog in, with a sync log and retry. Without a connected account it runs in a clearly labeled test mode that records the exact payload as simulated and sends nothing.
 
 ## Payments and receivables
 
@@ -91,6 +91,7 @@ Demo credential (local/seed only, never shown in the UI): `dono@exemplo.test` / 
 | Cash close counting: unset method uses the expected value, counted values create a difference, negative counts are rejected | `tests/Unit/CashCloseCounterTest.php` |
 | Pix BR Code CRC16 against the standard vector; BRL money in cents; six-digit TOTP; ESC/POS drawer kick | `tests/Unit/DomainSupportTest.php` |
 | API v1: scopes, idempotent sale, signed webhook delivery, health and OpenAPI | `tests/Feature/ApiAndWebhookTest.php` |
+| Bling sync: test mode simulates and labels the log without any HTTP call; live mode sends product/sales order/stock, pulls the catalog by SKU, logs API errors and retries; OAuth connect requires app credentials and validates state | `tests/Feature/BlingSyncTest.php` |
 | A user without permission gets 403 on import; password reset flow | `tests/Feature/NfeImportTest.php`, `tests/Feature/PasswordResetTest.php` |
 
 ## How to test
