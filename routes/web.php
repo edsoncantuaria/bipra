@@ -53,6 +53,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/caixa/abrir', [CashRegisterController::class, 'open'])->name('cash.open');
     Route::post('/caixa/movimentar', [CashRegisterController::class, 'movement'])->name('cash.movement');
     Route::post('/caixa/fechar', [CashRegisterController::class, 'close'])->name('cash.close');
+    Route::get('/caixa/{register}', [CashRegisterController::class, 'show'])->name('cash.show');
+    Route::get('/caixa/{register}/termico', [CashRegisterController::class, 'thermal'])->name('cash.thermal');
+    Route::get('/caixa/{register}/pdf', [CashRegisterController::class, 'pdf'])->name('cash.pdf');
 
     Route::get('/vendas', [ReceiptController::class, 'index'])->name('sales.index');
     Route::get('/a-receber', [ReceivableController::class, 'index'])->name('receivables.index');

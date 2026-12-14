@@ -8,6 +8,11 @@
 
     @if(! $active)
         @include('cash.partials.open-form')
+
+        <section class="min-w-0 rounded-[6px] border border-border bg-card shadow-soft" aria-label="Histórico de turnos">
+            <h2 class="px-[22px] pt-4 text-[15.5px] font-extrabold">Histórico de turnos</h2>
+            @include('cash.partials.history')
+        </section>
     @else
         @php
             $hideExpected = $active->blind_close && ! auth()->user()->isManagerOrAbove();

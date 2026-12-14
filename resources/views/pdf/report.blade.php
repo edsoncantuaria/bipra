@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #102325; padding: 20px; }
-        h1 { margin: 0; font-size: 18px; color: #0B5D60; }
-        .sub { color: #476164; margin-bottom: 14px; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #171410; padding: 20px; }
+        h1 { margin: 0; font-size: 18px; color: #8A5A00; }
+        .sub { color: #5C5546; margin-bottom: 14px; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-        th, td { border-bottom: 1px solid #D4E2E3; padding: 6px; text-align: left; }
+        th, td { border-bottom: 1px solid #E4DCC8; padding: 6px; text-align: left; }
         .r { text-align: right; }
-        .kpi { display: inline-block; width: 31%; padding: 8px; background: #F4F8F8; border: 1px solid #D4E2E3; margin-right: 1%; }
-        .note { margin-top: 22px; font-size: 10px; color: #476164; }
+        .kpi { display: inline-block; width: 31%; padding: 8px; background: #F5EFE4; border: 1px solid #E4DCC8; margin-right: 1%; }
+        .note { margin-top: 22px; font-size: 10px; color: #5C5546; }
     </style>
 </head>
 <body>

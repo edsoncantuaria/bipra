@@ -3,18 +3,18 @@
 <head>
     <meta charset="utf-8">
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #102325; margin: 0; padding: 24px; }
-        .head { border-bottom: 2px solid #0E7478; padding-bottom: 12px; margin-bottom: 16px; }
-        h1 { margin: 0; font-size: 20px; color: #0B5D60; }
-        .meta { color: #476164; font-size: 11px; margin-top: 4px; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #171410; margin: 0; padding: 24px; }
+        .head { border-bottom: 3px solid #E8B653; padding-bottom: 12px; margin-bottom: 16px; }
+        h1 { margin: 0; font-size: 20px; color: #8A5A00; }
+        .meta { color: #5C5546; font-size: 11px; margin-top: 4px; }
         table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-        th, td { padding: 8px 6px; border-bottom: 1px solid #D4E2E3; text-align: left; }
-        th { font-size: 11px; color: #476164; }
+        th, td { padding: 8px 6px; border-bottom: 1px solid #E4DCC8; text-align: left; }
+        th { font-size: 11px; color: #5C5546; }
         .r { text-align: right; }
         .tot { margin-top: 16px; width: 260px; margin-left: auto; }
         .tot td { border: none; padding: 4px 0; }
-        .grand { font-size: 16px; font-weight: bold; color: #0B5D60; border-top: 1px solid #D4E2E3 !important; padding-top: 8px !important; }
-        .notice { margin-top: 28px; padding: 10px; background: #F4F8F8; border: 1px solid #D4E2E3; text-align: center; font-size: 11px; color: #476164; }
+        .grand { font-size: 16px; font-weight: bold; color: #8A5A00; border-top: 1px solid #E4DCC8 !important; padding-top: 8px !important; }
+        .notice { margin-top: 28px; padding: 10px; background: #F5EFE4; border: 1px solid #E4DCC8; text-align: center; font-size: 11px; color: #5C5546; }
     </style>
 </head>
 <body>
@@ -70,6 +70,7 @@
             @endif
         @endif
         <tr><td>Situação</td><td class="r"><strong>{{ $sale->statusLabel() }}</strong></td></tr>
+        <tr><td colspan="2" style="padding-top:10px;color:#5C5546">Total por extenso: {{ \App\Domain\Support\AmountInWords::fromCents($sale->total_cents) }}.</td></tr>
     </table>
 
     @if($receivables->isNotEmpty())
